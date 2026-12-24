@@ -11,7 +11,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
 <link rel="shortcut icon" href="/favicon.ico" />
 <link rel="manifest" href="/site.webmanifest" />
-<meta name="description" content="Geez Labs is an independent web design agency building conversion-focused websites for small businesses and standout portfolios for individuals — clean, fast, purposeful, and custom-built." />
+<meta name="description" content="Geez Labs designs and builds fast, conversion-focused websites and AI front desk agents for small businesses, plus standout portfolios for individuals." />
 <meta name="author" content="Biruk Aregu" />
 <meta name="robots" content="index, follow" />
 <meta name="theme-color" content="#0B1020" />
@@ -22,7 +22,7 @@
 <meta property="og:site_name" content="Geez Labs" />
 <meta property="og:url" content="https://geez-labs.com/" />
 <meta property="og:title" content="Geez Labs — Modern Digital Experiences" />
-<meta property="og:description" content="Web design agency for small businesses and individuals — conversion-focused sites and standout portfolios. Clean, fast, custom-built." />
+<meta property="og:description" content="Websites and AI agents for small businesses, plus standout portfolios for individuals. Design. Build. Automate." />
 <meta property="og:image" content="https://geez-labs.com/og-image.jpg" />
 <meta property="og:image:type" content="image/jpeg" />
 <meta property="og:image:width" content="1200" />
@@ -32,7 +32,7 @@
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Geez Labs — Modern Digital Experiences" />
-<meta name="twitter:description" content="Web design agency for small businesses and individuals — conversion-focused sites and standout portfolios. Clean, fast, custom-built." />
+<meta name="twitter:description" content="Websites and AI agents for small businesses, plus standout portfolios for individuals. Design. Build. Automate." />
 <meta name="twitter:image" content="https://geez-labs.com/og-image.jpg" />
 
 <!-- Structured data -->
@@ -45,7 +45,7 @@
   "url": "https://geez-labs.com",
   "logo": "https://geez-labs.com/apple-touch-icon.png",
   "image": "https://geez-labs.com/og-image.jpg",
-  "description": "Independent web design agency building modern, conversion-focused websites for small businesses and standout portfolios for individuals.",
+  "description": "Web design studio building modern, conversion-focused websites and AI front desk agents for small businesses, and standout portfolios for individuals.",
   "email": "aregubq@gmail.com",
   "priceRange": "$$",
   "areaServed": [
@@ -117,15 +117,12 @@
 ============================================================ */
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:96px}
-html:not(.lenis){scroll-behavior:smooth}
+html{scroll-behavior:smooth}
 body{
   font-family:var(--sans);font-size:17px;line-height:1.6;color:var(--text);
   background:var(--paper);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
-  overflow-x:hidden;
+  overflow-x:hidden;overflow-x:clip;
 }
-html.lenis,html.lenis body{height:auto}
-.lenis:not(.lenis-autoToggle).lenis-stopped{overflow:clip}
-.lenis.lenis-smooth [data-lenis-prevent]{overscroll-behavior:contain}
 img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
@@ -199,7 +196,7 @@ section{position:relative}
 .nav-pill{
   pointer-events:auto;display:flex;align-items:center;justify-content:space-between;gap:1rem;
   height:var(--nav-h);padding:0 .6rem 0 1.25rem;border-radius:999px;
-  background:rgba(11,16,32,.72);-webkit-backdrop-filter:saturate(160%) blur(18px);backdrop-filter:saturate(160%) blur(18px);
+  background:rgba(11,16,32,.9);
   border:1px solid rgba(255,255,255,.08);box-shadow:0 18px 40px -20px rgba(0,0,0,.45);
   transition:background-color .4s;
 }
@@ -302,10 +299,8 @@ section{position:relative}
 }
 .hero::before{ /* grid */
   content:"";position:absolute;inset:0;pointer-events:none;
-  background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);
-  background-size:72px 72px;
-  -webkit-mask-image:radial-gradient(ellipse 70% 55% at 50% 30%,#000 30%,transparent 75%);
-          mask-image:radial-gradient(ellipse 70% 55% at 50% 30%,#000 30%,transparent 75%);
+  background-image:radial-gradient(ellipse 70% 55% at 50% 30%,rgba(11,16,32,0) 30%,var(--ink) 75%),linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);
+  background-size:100% 100%,72px 72px,72px 72px;
 }
 .hero::after{ /* glow */
   content:"";position:absolute;left:50%;top:-18%;width:min(1100px,120vw);aspect-ratio:1.6;transform:translateX(-50%);pointer-events:none;
@@ -316,6 +311,7 @@ section{position:relative}
   display:inline-flex;align-items:center;gap:.6rem;padding:.45rem 1rem;border-radius:999px;
   background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);font-size:.86rem;color:var(--on-ink-2);
 }
+.hero-tag i{font-style:normal;color:var(--blue-soft)}
 .hero-tag::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 4px rgba(31,142,252,.2)}
 .hero-tag .gz{font-family:var(--geez);font-weight:700;font-size:.82rem;padding:.15rem .55rem;border-radius:999px;background:var(--blue);color:#fff}
 .hero h1{
@@ -363,7 +359,11 @@ section{position:relative}
 
 /* Marquee band */
 .band{background:var(--ink);color:var(--on-ink);position:relative;z-index:2}
-.marquee{overflow:hidden;padding:1.6rem 0;border-bottom:1px solid var(--ink-line);
+.marquee{overflow:hidden;padding:1.6rem 0;border-bottom:1px solid var(--ink-line);position:relative;--fade:26%}
+.marquee::before,.marquee::after{content:"";position:absolute;top:0;bottom:0;width:var(--fade);z-index:1;pointer-events:none}
+.marquee::before{left:0;background:linear-gradient(90deg,var(--ink) 0,rgba(11,16,32,.65) 45%,rgba(11,16,32,0) 100%)}
+.marquee::after{right:0;background:linear-gradient(270deg,var(--ink) 0,rgba(11,16,32,.65) 45%,rgba(11,16,32,0) 100%)}
+.marquee.off .marquee-track{animation-play-state:paused}
   --fade:26%;-webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.35) calc(var(--fade)*.45),#000 var(--fade),#000 calc(100% - var(--fade)),rgba(0,0,0,.35) calc(100% - var(--fade)*.45),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.35) calc(var(--fade)*.45),#000 var(--fade),#000 calc(100% - var(--fade)),rgba(0,0,0,.35) calc(100% - var(--fade)*.45),transparent 100%)}
 @media (max-width:720px){.marquee{--fade:16%}}
 .marquee-track{display:flex;width:max-content;animation:marquee 42s linear infinite;will-change:transform}
@@ -371,7 +371,7 @@ section{position:relative}
 .marquee-group span{font-size:clamp(1.3rem,2.4vw,1.9rem);font-weight:500;letter-spacing:-.03em;white-space:nowrap;color:var(--on-ink-2)}
 .marquee-group span.serif{color:var(--on-ink)}
 .marquee-group .sep{width:8px;height:8px;flex:none;background:var(--blue);transform:rotate(45deg);border-radius:1.5px}
-@keyframes marquee{to{transform:translateX(-50%)}}
+@keyframes marquee{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
 
 /* ============================================================
    SECTIONS (shared)
@@ -733,7 +733,7 @@ section{position:relative}
 /* ============================================================
    MOTION (only when JS is on)
 ============================================================ */
-.js .rv{opacity:0;transform:translateY(34px);transition:opacity 1s var(--ease),transform 1.2s var(--ease);transition-delay:var(--d,0s)}
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0s)}
 .js .rv.in{opacity:1;transform:none}
 .js .rv-clip{clip-path:inset(12% 0 0 0 round 18px);opacity:0;transition:clip-path 1.3s var(--ease),opacity .8s;transition-delay:var(--d,0s)}
 .js .rv-clip.in{clip-path:inset(0 0 0 0 round 18px);opacity:1}
@@ -792,8 +792,11 @@ section{position:relative}
   .track{display:none}
   .step::before{top:-2.2rem}
   .steps{padding-top:2.2rem}
-  .plans{grid-template-columns:1fr}
-  .plan+.plan{border-left:0;border-top:1px solid var(--ink-line)}
+  /* Phones and tablets: each plan is its own card, like the AI agent card */
+  .plans{grid-template-columns:1fr;gap:1.25rem;border:0;border-radius:0;overflow:visible;background:none}
+  .plan{border:1px solid var(--ink-line);border-radius:26px;overflow:hidden;background:var(--ink-2)}
+  .plan+.plan{border-left:1px solid var(--ink-line)}
+  .plan.feat{border-color:rgba(31,142,252,.35)}
   .plan-blurb{min-height:0}
   .values-grid{grid-template-columns:1fr 1fr}
   .value:nth-child(3){padding-left:0;border-left:0}
@@ -809,7 +812,10 @@ section{position:relative}
   .stage{aspect-ratio:1000/760}
   .frame.main{width:100%}
   .frame.side{display:none}
-  .svc-row{grid-template-columns:1fr;gap:1rem;padding:2rem 0}
+  .svc-row{grid-template-columns:1fr;gap:1rem;padding:1.6rem 1.4rem}
+  /* Phones: each service is its own card */
+  .svc-list{border-top:0;display:grid;gap:1rem}
+  .svc-row{background:var(--white);border:1px solid var(--line);border-radius:22px;box-shadow:0 1px 2px rgba(11,16,32,.04)}
   .svc-num{flex-direction:row;align-items:center;gap:.6rem;padding:0}
   .svc-ic{display:none}
   .split{grid-template-columns:1fr}
@@ -931,7 +937,7 @@ section{position:relative}
 <!-- ===================== HERO ===================== -->
 <section class="hero dark" id="top">
   <div class="wrap hero-copy">
-    <span class="hero-tag">Independent web design agency</span>
+    <span class="hero-tag"><span>Design<i>.</i> Build<i>.</i> Automate<i>.</i></span></span>
     <h1>
       <span class="ln"><span>We build modern</span></span>
       <span class="ln"><span>digital experiences</span></span>
@@ -1408,7 +1414,7 @@ section{position:relative}
     <div class="foot-top">
       <div class="foot-brand">
         <a href="#top" class="brand" role="img" aria-label="Geez Labs home"></a>
-        <p>Independent web design agency. Conversion-focused websites for small businesses and portfolios for individuals.</p>
+        <p>Design. Build. Automate. Websites and AI agents for small businesses, and standout portfolios for individuals.</p>
         <div class="socials">
           <a href="https://www.linkedin.com/in/biruk-aregu" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn — Biruk Aregu"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zM9.5 9.75h3.8v1.5h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1v5.45h-4v-4.83c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.91h-4z"/></svg></a>
           <a href="https://github.com/TechPro369" target="_blank" rel="noopener noreferrer" aria-label="GitHub — TechPro369"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg></a>
@@ -1434,7 +1440,7 @@ section{position:relative}
       <div><div class="assist-name" id="assistTitle">Geez Labs Assistant</div><div class="assist-sub"><i></i>Services, pricing &amp; timelines</div></div>
       <button class="assist-x" id="assistClose" type="button" aria-label="Close assistant"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
     </div>
-    <div class="assist-log" id="assistLog" data-lenis-prevent aria-live="polite"></div>
+    <div class="assist-log" id="assistLog" aria-live="polite"></div>
     <div class="assist-quick" id="assistQuick"></div>
     <form class="assist-form" id="assistForm" autocomplete="off">
       <label class="sr-only" for="assistInput">Ask a question</label>
@@ -1451,7 +1457,7 @@ section{position:relative}
 
 <!-- ===================== LEGAL PAGE ===================== -->
 <div class="legal" id="legal" role="dialog" aria-modal="true" aria-labelledby="legalTitle" aria-hidden="true">
-  <div class="legal-scroll" id="legalScroll" data-lenis-prevent>
+  <div class="legal-scroll" id="legalScroll">
     <header class="legal-bar">
       <div class="legal-bar-in">
         <button class="legal-back" type="button" data-legal-close><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Back</button>
@@ -1469,8 +1475,6 @@ section{position:relative}
     </div>
   </div>
 </div>
-<!-- Lenis 1.3.4 smooth scroll (MIT License, (c) darkroom.engineering) -->
-<script>function t(t,e,i){return Math.max(t,Math.min(e,i))}var e=class{isRunning=!1;value=0;from=0;to=0;currentTime=0;lerp;duration;easing;onUpdate;advance(e){if(!this.isRunning)return;let i=!1;if(this.duration&&this.easing){this.currentTime+=e;const s=t(0,this.currentTime/this.duration,1);i=s>=1;const o=i?1:this.easing(s);this.value=this.from+(this.to-this.from)*o}else this.lerp?(this.value=function(t,e,i,s){return function(t,e,i){return(1-i)*t+i*e}(t,e,1-Math.exp(-i*s))}(this.value,this.to,60*this.lerp,e),Math.round(this.value)===this.to&&(this.value=this.to,i=!0)):(this.value=this.to,i=!0);i&&this.stop(),this.onUpdate?.(this.value,i)}stop(){this.isRunning=!1}fromTo(t,e,{lerp:i,duration:s,easing:o,onStart:n,onUpdate:r}){this.from=this.value=t,this.to=e,this.lerp=i,this.duration=s,this.easing=o,this.currentTime=0,this.isRunning=!0,n?.(),this.onUpdate=r}};var i=class{constructor(t,e,{autoResize:i=!0,debounce:s=250}={}){this.wrapper=t,this.content=e,i&&(this.debouncedResize=function(t,e){let i;return function(...s){let o=this;clearTimeout(i),i=setTimeout((()=>{i=void 0,t.apply(o,s)}),e)}}(this.resize,s),this.wrapper instanceof Window?window.addEventListener("resize",this.debouncedResize,!1):(this.wrapperResizeObserver=new ResizeObserver(this.debouncedResize),this.wrapperResizeObserver.observe(this.wrapper)),this.contentResizeObserver=new ResizeObserver(this.debouncedResize),this.contentResizeObserver.observe(this.content)),this.resize()}width=0;height=0;scrollHeight=0;scrollWidth=0;debouncedResize;wrapperResizeObserver;contentResizeObserver;destroy(){this.wrapperResizeObserver?.disconnect(),this.contentResizeObserver?.disconnect(),this.wrapper===window&&this.debouncedResize&&window.removeEventListener("resize",this.debouncedResize,!1)}resize=()=>{this.onWrapperResize(),this.onContentResize()};onWrapperResize=()=>{this.wrapper instanceof Window?(this.width=window.innerWidth,this.height=window.innerHeight):(this.width=this.wrapper.clientWidth,this.height=this.wrapper.clientHeight)};onContentResize=()=>{this.wrapper instanceof Window?(this.scrollHeight=this.content.scrollHeight,this.scrollWidth=this.content.scrollWidth):(this.scrollHeight=this.wrapper.scrollHeight,this.scrollWidth=this.wrapper.scrollWidth)};get limit(){return{x:this.scrollWidth-this.width,y:this.scrollHeight-this.height}}},s=class{events={};emit(t,...e){let i=this.events[t]||[];for(let t=0,s=i.length;t<s;t++)i[t]?.(...e)}on(t,e){return this.events[t]?.push(e)||(this.events[t]=[e]),()=>{this.events[t]=this.events[t]?.filter((t=>e!==t))}}off(t,e){this.events[t]=this.events[t]?.filter((t=>e!==t))}destroy(){this.events={}}},o=100/6,n={passive:!1},r=class{constructor(t,e={wheelMultiplier:1,touchMultiplier:1}){this.element=t,this.options=e,window.addEventListener("resize",this.onWindowResize,!1),this.onWindowResize(),this.element.addEventListener("wheel",this.onWheel,n),this.element.addEventListener("touchstart",this.onTouchStart,n),this.element.addEventListener("touchmove",this.onTouchMove,n),this.element.addEventListener("touchend",this.onTouchEnd,n)}touchStart={x:0,y:0};lastDelta={x:0,y:0};window={width:0,height:0};emitter=new s;on(t,e){return this.emitter.on(t,e)}destroy(){this.emitter.destroy(),window.removeEventListener("resize",this.onWindowResize,!1),this.element.removeEventListener("wheel",this.onWheel,n),this.element.removeEventListener("touchstart",this.onTouchStart,n),this.element.removeEventListener("touchmove",this.onTouchMove,n),this.element.removeEventListener("touchend",this.onTouchEnd,n)}onTouchStart=t=>{const{clientX:e,clientY:i}=t.targetTouches?t.targetTouches[0]:t;this.touchStart.x=e,this.touchStart.y=i,this.lastDelta={x:0,y:0},this.emitter.emit("scroll",{deltaX:0,deltaY:0,event:t})};onTouchMove=t=>{const{clientX:e,clientY:i}=t.targetTouches?t.targetTouches[0]:t,s=-(e-this.touchStart.x)*this.options.touchMultiplier,o=-(i-this.touchStart.y)*this.options.touchMultiplier;this.touchStart.x=e,this.touchStart.y=i,this.lastDelta={x:s,y:o},this.emitter.emit("scroll",{deltaX:s,deltaY:o,event:t})};onTouchEnd=t=>{this.emitter.emit("scroll",{deltaX:this.lastDelta.x,deltaY:this.lastDelta.y,event:t})};onWheel=t=>{let{deltaX:e,deltaY:i,deltaMode:s}=t;e*=1===s?o:2===s?this.window.width:1,i*=1===s?o:2===s?this.window.height:1,e*=this.options.wheelMultiplier,i*=this.options.wheelMultiplier,this.emitter.emit("scroll",{deltaX:e,deltaY:i,event:t})};onWindowResize=()=>{this.window={width:window.innerWidth,height:window.innerHeight}}},l=t=>Math.min(1,1.001-Math.pow(2,-10*t)),Lenis=class{_isScrolling=!1;_isStopped=!1;_isLocked=!1;_preventNextNativeScrollEvent=!1;_resetVelocityTimeout=null;__rafID=null;isTouching;time=0;userData={};lastVelocity=0;velocity=0;direction=0;options;targetScroll;animatedScroll;animate=new e;emitter=new s;dimensions;virtualScroll;constructor({wrapper:t=window,content:e=document.documentElement,eventsTarget:s=t,smoothWheel:o=!0,syncTouch:n=!1,syncTouchLerp:h=.075,touchInertiaMultiplier:a=35,duration:c,easing:p,lerp:d=.1,infinite:u=!1,orientation:m="vertical",gestureOrientation:v="vertical",touchMultiplier:g=1,wheelMultiplier:w=1,autoResize:S=!0,prevent:f,virtualScroll:y,overscroll:E=!0,autoRaf:T=!1,anchors:z=!1,autoToggle:b=!1,allowNestedScroll:_=!1,__experimental__naiveDimensions:L=!1}={}){window.lenisVersion="1.3.4",t&&t!==document.documentElement||(t=window),"number"==typeof c&&"function"!=typeof p?p=l:"function"==typeof p&&"number"!=typeof c&&(c=1),this.options={wrapper:t,content:e,eventsTarget:s,smoothWheel:o,syncTouch:n,syncTouchLerp:h,touchInertiaMultiplier:a,duration:c,easing:p,lerp:d,infinite:u,gestureOrientation:v,orientation:m,touchMultiplier:g,wheelMultiplier:w,autoResize:S,prevent:f,virtualScroll:y,overscroll:E,autoRaf:T,anchors:z,autoToggle:b,allowNestedScroll:_,__experimental__naiveDimensions:L},this.dimensions=new i(t,e,{autoResize:S}),this.updateClassName(),this.targetScroll=this.animatedScroll=this.actualScroll,this.options.wrapper.addEventListener("scroll",this.onNativeScroll,!1),this.options.wrapper.addEventListener("scrollend",this.onScrollEnd,{capture:!0}),this.options.anchors&&this.options.wrapper===window&&this.options.wrapper.addEventListener("click",this.onClick,!1),this.options.wrapper.addEventListener("pointerdown",this.onPointerDown,!1),this.virtualScroll=new r(s,{touchMultiplier:g,wheelMultiplier:w}),this.virtualScroll.on("scroll",this.onVirtualScroll),this.options.autoToggle&&this.rootElement.addEventListener("transitionend",this.onTransitionEnd,{passive:!0}),this.options.autoRaf&&(this.__rafID=requestAnimationFrame(this.raf))}destroy(){this.emitter.destroy(),this.options.wrapper.removeEventListener("scroll",this.onNativeScroll,!1),this.options.wrapper.removeEventListener("scrollend",this.onScrollEnd,{capture:!0}),this.options.wrapper.removeEventListener("pointerdown",this.onPointerDown,!1),this.options.anchors&&this.options.wrapper===window&&this.options.wrapper.removeEventListener("click",this.onClick,!1),this.virtualScroll.destroy(),this.dimensions.destroy(),this.cleanUpClassName(),this.__rafID&&cancelAnimationFrame(this.__rafID)}on(t,e){return this.emitter.on(t,e)}off(t,e){return this.emitter.off(t,e)}onScrollEnd=t=>{t instanceof CustomEvent||"smooth"!==this.isScrolling&&!1!==this.isScrolling||t.stopPropagation()};dispatchScrollendEvent=()=>{this.options.wrapper.dispatchEvent(new CustomEvent("scrollend",{bubbles:this.options.wrapper===window,detail:{lenisScrollEnd:!0}}))};onTransitionEnd=t=>{if(t.propertyName.includes("overflow")){const t=this.isHorizontal?"overflow-x":"overflow-y",e=getComputedStyle(this.rootElement)[t];["hidden","clip"].includes(e)?this.stop():this.start()}};setScroll(t){this.isHorizontal?this.options.wrapper.scrollTo({left:t,behavior:"instant"}):this.options.wrapper.scrollTo({top:t,behavior:"instant"})}onClick=t=>{const e=t.composedPath().find((t=>t instanceof HTMLAnchorElement&&(t.getAttribute("href")?.startsWith("#")||t.getAttribute("href")?.startsWith("/#")||t.getAttribute("href")?.startsWith("./#"))));if(e){const t=e.getAttribute("href");if(t){const e="object"==typeof this.options.anchors&&this.options.anchors?this.options.anchors:void 0;let i=`#${t.split("#")[1]}`;["#","/#","./#","#top","/#top","./#top"].includes(t)&&(i=0),this.scrollTo(i,e)}}};onPointerDown=t=>{1===t.button&&this.reset()};onVirtualScroll=t=>{if("function"==typeof this.options.virtualScroll&&!1===this.options.virtualScroll(t))return;const{deltaX:e,deltaY:i,event:s}=t;if(this.emitter.emit("virtual-scroll",{deltaX:e,deltaY:i,event:s}),s.ctrlKey)return;if(s.lenisStopPropagation)return;const o=s.type.includes("touch"),n=s.type.includes("wheel");this.isTouching="touchstart"===s.type||"touchmove"===s.type;const r=0===e&&0===i;if(this.options.syncTouch&&o&&"touchstart"===s.type&&r&&!this.isStopped&&!this.isLocked)return void this.reset();const l="vertical"===this.options.gestureOrientation&&0===i||"horizontal"===this.options.gestureOrientation&&0===e;if(r||l)return;let h=s.composedPath();h=h.slice(0,h.indexOf(this.rootElement));const a=this.options.prevent;if(h.find((t=>t instanceof HTMLElement&&("function"==typeof a&&a?.(t)||t.hasAttribute?.("data-lenis-prevent")||o&&t.hasAttribute?.("data-lenis-prevent-touch")||n&&t.hasAttribute?.("data-lenis-prevent-wheel")||this.options.allowNestedScroll&&this.checkNestedScroll(t,{deltaX:e,deltaY:i})))))return;if(this.isStopped||this.isLocked)return void s.preventDefault();if(!(this.options.syncTouch&&o||this.options.smoothWheel&&n))return this.isScrolling="native",this.animate.stop(),void(s.lenisStopPropagation=!0);let c=i;"both"===this.options.gestureOrientation?c=Math.abs(i)>Math.abs(e)?i:e:"horizontal"===this.options.gestureOrientation&&(c=e),(!this.options.overscroll||this.options.infinite||this.options.wrapper!==window&&(this.animatedScroll>0&&this.animatedScroll<this.limit||0===this.animatedScroll&&i>0||this.animatedScroll===this.limit&&i<0))&&(s.lenisStopPropagation=!0),s.preventDefault();const p=o&&this.options.syncTouch,d=o&&"touchend"===s.type&&Math.abs(c)>5;d&&(c=this.velocity*this.options.touchInertiaMultiplier),this.scrollTo(this.targetScroll+c,{programmatic:!1,...p?{lerp:d?this.options.syncTouchLerp:1}:{lerp:this.options.lerp,duration:this.options.duration,easing:this.options.easing}})};resize(){this.dimensions.resize(),this.animatedScroll=this.targetScroll=this.actualScroll,this.emit()}emit(){this.emitter.emit("scroll",this)}onNativeScroll=()=>{if(null!==this._resetVelocityTimeout&&(clearTimeout(this._resetVelocityTimeout),this._resetVelocityTimeout=null),this._preventNextNativeScrollEvent)this._preventNextNativeScrollEvent=!1;else if(!1===this.isScrolling||"native"===this.isScrolling){const t=this.animatedScroll;this.animatedScroll=this.targetScroll=this.actualScroll,this.lastVelocity=this.velocity,this.velocity=this.animatedScroll-t,this.direction=Math.sign(this.animatedScroll-t),this.isStopped||(this.isScrolling="native"),this.emit(),0!==this.velocity&&(this._resetVelocityTimeout=setTimeout((()=>{this.lastVelocity=this.velocity,this.velocity=0,this.isScrolling=!1,this.emit()}),400))}};reset(){this.isLocked=!1,this.isScrolling=!1,this.animatedScroll=this.targetScroll=this.actualScroll,this.lastVelocity=this.velocity=0,this.animate.stop()}start(){this.isStopped&&(this.reset(),this.isStopped=!1,this.emit())}stop(){this.isStopped||(this.reset(),this.isStopped=!0,this.emit())}raf=t=>{const e=t-(this.time||t);this.time=t,this.animate.advance(.001*e),this.options.autoRaf&&(this.__rafID=requestAnimationFrame(this.raf))};scrollTo(e,{offset:i=0,immediate:s=!1,lock:o=!1,duration:n=this.options.duration,easing:r=this.options.easing,lerp:h=this.options.lerp,onStart:a,onComplete:c,force:p=!1,programmatic:d=!0,userData:u}={}){if(!this.isStopped&&!this.isLocked||p){if("string"==typeof e&&["top","left","start"].includes(e))e=0;else if("string"==typeof e&&["bottom","right","end"].includes(e))e=this.limit;else{let t;if("string"==typeof e?t=document.querySelector(e):e instanceof HTMLElement&&e?.nodeType&&(t=e),t){if(this.options.wrapper!==window){const t=this.rootElement.getBoundingClientRect();i-=this.isHorizontal?t.left:t.top}const s=t.getBoundingClientRect();e=(this.isHorizontal?s.left:s.top)+this.animatedScroll}}if("number"==typeof e){if(e+=i,e=Math.round(e),this.options.infinite){if(d){this.targetScroll=this.animatedScroll=this.scroll;const t=e-this.animatedScroll;t>this.limit/2?e-=this.limit:t<-this.limit/2&&(e+=this.limit)}}else e=t(0,e,this.limit);if(e===this.targetScroll)return a?.(this),void c?.(this);if(this.userData=u??{},s)return this.animatedScroll=this.targetScroll=e,this.setScroll(this.scroll),this.reset(),this.preventNextNativeScrollEvent(),this.emit(),c?.(this),this.userData={},void requestAnimationFrame((()=>{this.dispatchScrollendEvent()}));d||(this.targetScroll=e),"number"==typeof n&&"function"!=typeof r?r=l:"function"==typeof r&&"number"!=typeof n&&(n=1),this.animate.fromTo(this.animatedScroll,e,{duration:n,easing:r,lerp:h,onStart:()=>{o&&(this.isLocked=!0),this.isScrolling="smooth",a?.(this)},onUpdate:(t,e)=>{this.isScrolling="smooth",this.lastVelocity=this.velocity,this.velocity=t-this.animatedScroll,this.direction=Math.sign(this.velocity),this.animatedScroll=t,this.setScroll(this.scroll),d&&(this.targetScroll=t),e||this.emit(),e&&(this.reset(),this.emit(),c?.(this),this.userData={},requestAnimationFrame((()=>{this.dispatchScrollendEvent()})),this.preventNextNativeScrollEvent())}})}}}preventNextNativeScrollEvent(){this._preventNextNativeScrollEvent=!0,requestAnimationFrame((()=>{this._preventNextNativeScrollEvent=!1}))}checkNestedScroll(t,{deltaX:e,deltaY:i}){const s=Date.now(),o=t._lenis??={};let n,r,l,h,a,c,p,d;const u=this.options.gestureOrientation;if(s-(o.time??0)>2e3){o.time=Date.now();const e=window.getComputedStyle(t);o.computedStyle=e;const i=e.overflowX,s=e.overflowY;if(n=["auto","overlay","scroll"].includes(i),r=["auto","overlay","scroll"].includes(s),o.hasOverflowX=n,o.hasOverflowY=r,!n&&!r)return!1;if("vertical"===u&&!r)return!1;if("horizontal"===u&&!n)return!1;a=t.scrollWidth,c=t.scrollHeight,p=t.clientWidth,d=t.clientHeight,l=a>p,h=c>d,o.isScrollableX=l,o.isScrollableY=h,o.scrollWidth=a,o.scrollHeight=c,o.clientWidth=p,o.clientHeight=d}else l=o.isScrollableX,h=o.isScrollableY,n=o.hasOverflowX,r=o.hasOverflowY,a=o.scrollWidth,c=o.scrollHeight,p=o.clientWidth,d=o.clientHeight;if(!n&&!r||!l&&!h)return!1;if(!("vertical"!==u||r&&h))return!1;if(!("horizontal"!==u||n&&l))return!1;let m,v,g,w,S,f;if("horizontal"===u)m="x";else if("vertical"===u)m="y";else{0!==e&&n&&l&&(m="x"),0!==i&&r&&h&&(m="y")}if(!m)return!1;if("x"===m)v=t.scrollLeft,g=a-p,w=e,S=n,f=l;else{if("y"!==m)return!1;v=t.scrollTop,g=c-d,w=i,S=r,f=h}return(w>0?v<g:v>0)&&S&&f}get rootElement(){return this.options.wrapper===window?document.documentElement:this.options.wrapper}get limit(){return this.options.__experimental__naiveDimensions?this.isHorizontal?this.rootElement.scrollWidth-this.rootElement.clientWidth:this.rootElement.scrollHeight-this.rootElement.clientHeight:this.dimensions.limit[this.isHorizontal?"x":"y"]}get isHorizontal(){return"horizontal"===this.options.orientation}get actualScroll(){const t=this.options.wrapper;return this.isHorizontal?t.scrollX??t.scrollLeft:t.scrollY??t.scrollTop}get scroll(){return this.options.infinite?(t=this.animatedScroll,e=this.limit,(t%e+e)%e):this.animatedScroll;var t,e}get progress(){return 0===this.limit?1:this.scroll/this.limit}get isScrolling(){return this._isScrolling}set isScrolling(t){this._isScrolling!==t&&(this._isScrolling=t,this.updateClassName())}get isStopped(){return this._isStopped}set isStopped(t){this._isStopped!==t&&(this._isStopped=t,this.updateClassName())}get isLocked(){return this._isLocked}set isLocked(t){this._isLocked!==t&&(this._isLocked=t,this.updateClassName())}get isSmooth(){return"smooth"===this.isScrolling}get className(){let t="lenis";return this.options.autoToggle&&(t+=" lenis-autoToggle"),this.isStopped&&(t+=" lenis-stopped"),this.isLocked&&(t+=" lenis-locked"),this.isScrolling&&(t+=" lenis-scrolling"),"smooth"===this.isScrolling&&(t+=" lenis-smooth"),t}updateClassName(){this.cleanUpClassName(),this.rootElement.className=`${this.rootElement.className} ${this.className}`.trim()}cleanUpClassName(){this.rootElement.className=this.rootElement.className.replace(/lenis(-\w+)?/g,"").trim()}};globalThis.Lenis=Lenis,globalThis.Lenis.prototype=Lenis.prototype;</script>
 <script>
 (function(){
   'use strict';
@@ -1483,20 +1487,16 @@ section{position:relative}
      own native momentum scrolling, which runs off the main thread and is
      the smoothest they can get. */
   var touchDevice = window.matchMedia('(hover: none), (pointer: coarse)').matches || ('ontouchstart' in window && !finePointer);
-  var lenis = null;
-  if (!reduced && !touchDevice && window.Lenis) {
-    try {
-      lenis = new window.Lenis({ lerp: 0.085, smoothWheel: true, syncTouch: false, autoRaf: true });
-    } catch (e) { lenis = null; }
-  }
+  /* Native scrolling everywhere: the browser scrolls on its own fast track,
+     so the page stays smooth even while other things are running. */
   function scrollToEl(el){
     if (!el) return;
-    if (lenis) lenis.scrollTo(el, { offset: -90, duration: 1.4, easing: function(t){ return t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2; } });
-    else el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+    el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
   }
   function scrollTop(){
-    if (lenis) lenis.scrollTo(0, { duration: 1.6 }); else window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+    window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
   }
+
 
   /* ---------- In-page links ---------- */
   document.addEventListener('click', function(e){
@@ -1520,7 +1520,6 @@ section{position:relative}
     mm.setAttribute('aria-hidden', open ? 'false' : 'true');
     burger.setAttribute('aria-expanded', open ? 'true' : 'false');
     document.body.style.overflow = open ? 'hidden' : '';
-    if (lenis) { open ? lenis.stop() : lenis.start(); }
     if (open) setTimeout(function(){ document.getElementById('mmClose').focus(); }, 60);
     else burger.focus({ preventScroll: true });
   }
@@ -1609,6 +1608,12 @@ section{position:relative}
     revealEls.forEach(function(el){ el.classList.add('in'); });
   }
 
+  /* ---------- Pause the marquee while it's off-screen ---------- */
+  var marq = document.querySelector('.marquee');
+  if (marq && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function(en){ marq.classList.toggle('off', !en[0].isIntersecting); }).observe(marq);
+  }
+
   /* ---------- Hero showcase: rotate screenshots ---------- */
   var shots = Array.prototype.slice.call(document.querySelectorAll('#stageScreen .shot'));
   var urlEl = document.getElementById('stageUrl'), si = 0, heroVisible = true;
@@ -1665,7 +1670,7 @@ section{position:relative}
     }
   }
   function onScroll(){ if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
-  if (lenis) lenis.on('scroll', frame); else window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', function(){ vh = window.innerHeight; onScroll(); });
   frame();
 
@@ -1738,7 +1743,6 @@ section{position:relative}
       var open = !item.classList.contains('open');
       item.classList.toggle('open', open);
       btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-      if (lenis) setTimeout(function(){ lenis.resize(); }, 650);
     });
   });
 
@@ -1970,13 +1974,11 @@ section{position:relative}
       scroller.scrollTop = 0;
       page.classList.add('open'); page.setAttribute('aria-hidden', 'false');
       document.body.style.overflow = 'hidden';
-      if (lenis) lenis.stop();
       setTimeout(function(){ page.querySelector('.legal-back').focus(); }, 80);
     }
     function closePage(){
       page.classList.remove('open'); page.setAttribute('aria-hidden', 'true');
       document.body.style.overflow = '';
-      if (lenis) lenis.start();
       if (spy) { spy.disconnect(); spy = null; }
       if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
     }
