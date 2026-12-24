@@ -376,14 +376,13 @@ section{position:relative}
 
 
 /* Marquee band */
-.band{background:var(--ink);color:var(--on-ink);position:relative;z-index:2}
-.marquee{overflow:hidden;padding:1.6rem 0;border-bottom:1px solid var(--ink-line);position:relative;--fade:26%}
+.band{background:var(--ink);color:var(--on-ink);position:relative;z-index:2;border-bottom:1px solid var(--ink-line)}
+.marquee{overflow:hidden;padding:1.6rem 0;position:relative;width:calc(100% - 2 * var(--gut));max-width:calc(var(--maxw) - 2 * var(--gut));margin-inline:auto;--fade:22%}
 .marquee::before,.marquee::after{content:"";position:absolute;top:0;bottom:0;width:var(--fade);z-index:1;pointer-events:none}
-.marquee::before{left:0;background:linear-gradient(90deg,var(--ink) 0,rgba(11,16,32,.65) 45%,rgba(11,16,32,0) 100%)}
-.marquee::after{right:0;background:linear-gradient(270deg,var(--ink) 0,rgba(11,16,32,.65) 45%,rgba(11,16,32,0) 100%)}
+.marquee::before{left:0;background:linear-gradient(90deg,rgba(11,16,32,1.000) 0%,rgba(11,16,32,0.976) 10%,rgba(11,16,32,0.905) 20%,rgba(11,16,32,0.794) 30%,rgba(11,16,32,0.655) 40%,rgba(11,16,32,0.500) 50%,rgba(11,16,32,0.345) 60%,rgba(11,16,32,0.206) 70%,rgba(11,16,32,0.095) 80%,rgba(11,16,32,0.024) 90%,rgba(11,16,32,0.000) 100%)}
+.marquee::after{right:0;background:linear-gradient(270deg,rgba(11,16,32,1.000) 0%,rgba(11,16,32,0.976) 10%,rgba(11,16,32,0.905) 20%,rgba(11,16,32,0.794) 30%,rgba(11,16,32,0.655) 40%,rgba(11,16,32,0.500) 50%,rgba(11,16,32,0.345) 60%,rgba(11,16,32,0.206) 70%,rgba(11,16,32,0.095) 80%,rgba(11,16,32,0.024) 90%,rgba(11,16,32,0.000) 100%)}
 .marquee.off .marquee-track{animation-play-state:paused}
-  --fade:26%;-webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.35) calc(var(--fade)*.45),#000 var(--fade),#000 calc(100% - var(--fade)),rgba(0,0,0,.35) calc(100% - var(--fade)*.45),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.35) calc(var(--fade)*.45),#000 var(--fade),#000 calc(100% - var(--fade)),rgba(0,0,0,.35) calc(100% - var(--fade)*.45),transparent 100%)}
-@media (max-width:720px){.marquee{--fade:16%}}
+@media (max-width:960px){.marquee{width:100%;max-width:none;--fade:22%}}
 .marquee-track{display:flex;width:max-content;animation:marquee 42s linear infinite;will-change:transform}
 .marquee-group{display:flex;align-items:center;gap:2.2rem;padding-right:2.2rem}
 .marquee-group span{font-size:clamp(1.3rem,2.4vw,1.9rem);font-weight:500;letter-spacing:-.03em;white-space:nowrap;color:var(--on-ink-2)}
