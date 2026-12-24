@@ -274,7 +274,7 @@ section{position:relative}
 }
 .dd::before{content:"";position:absolute;left:0;right:0;top:-14px;height:14px}
 .dd::after{content:"";position:absolute;top:-5px;left:50%;width:9px;height:9px;margin-left:-4.5px;background:#fff;border-left:1px solid rgba(11,16,32,.08);border-top:1px solid rgba(11,16,32,.08);transform:rotate(45deg);border-top-left-radius:2px}
-#dd-pricing{width:228px}
+#dd-pricing{width:250px}
 .nav-item.open .dd{opacity:1;visibility:visible;transform:translate(-50%,0);transition:opacity .16s ease,transform .26s var(--ease),visibility 0s}
 .dd-item{position:relative;display:flex;align-items:center;gap:.5rem;padding:.34rem .45rem;border-radius:7px;color:#1a1d26;font-size:.78rem;font-weight:500;letter-spacing:-.005em;transition:background-color .15s,color .15s}
 .dd-item:hover,.dd-item:focus-visible{background:#f1f3f6;color:#0b0e16;outline:none}
@@ -364,7 +364,8 @@ section{position:relative}
 /* Marquee band */
 .band{background:var(--ink);color:var(--on-ink);position:relative;z-index:2}
 .marquee{overflow:hidden;padding:1.6rem 0;border-bottom:1px solid var(--ink-line);
-  -webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+  --fade:26%;-webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.35) calc(var(--fade)*.45),#000 var(--fade),#000 calc(100% - var(--fade)),rgba(0,0,0,.35) calc(100% - var(--fade)*.45),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.35) calc(var(--fade)*.45),#000 var(--fade),#000 calc(100% - var(--fade)),rgba(0,0,0,.35) calc(100% - var(--fade)*.45),transparent 100%)}
+@media (max-width:720px){.marquee{--fade:16%}}
 .marquee-track{display:flex;width:max-content;animation:marquee 42s linear infinite;will-change:transform}
 .marquee-group{display:flex;align-items:center;gap:2.2rem;padding-right:2.2rem}
 .marquee-group span{font-size:clamp(1.3rem,2.4vw,1.9rem);font-weight:500;letter-spacing:-.03em;white-space:nowrap;color:var(--on-ink-2)}
@@ -429,14 +430,11 @@ section{position:relative}
 .work-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(1.25rem,2.4vw,2rem)}
 .proj{grid-column:span 6;display:flex;flex-direction:column;border-radius:26px;background:var(--white);border:1px solid var(--line);overflow:hidden;
   box-shadow:0 1px 2px rgba(11,16,32,.04);transition:box-shadow .6s var(--ease),border-color .4s,translate .6s var(--ease)}
-.proj:nth-child(4n+1),.proj:nth-child(4n+4){grid-column:span 7}
-.proj:nth-child(4n+2),.proj:nth-child(4n+3){grid-column:span 5}
 .proj:hover{box-shadow:0 30px 60px -30px rgba(11,16,32,.35);border-color:transparent;translate:0 -4px}
-.proj-img{position:relative;margin:10px 10px 0;border-radius:18px;overflow:hidden;background:var(--ink);height:clamp(240px,27vw,380px)}
-.proj-img .shot{transition:transform 1.4s var(--ease)}
+.proj-img{position:relative;margin:10px 10px 0;border-radius:18px;overflow:hidden;background:var(--ink);aspect-ratio:16/10}
+.proj-img .shot{object-position:50% 0;transform-origin:50% 0;transition:transform 1.4s var(--ease)}
 .proj:hover .proj-img .shot{transform:scale(1.05)}
 .proj-img::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);pointer-events:none}
-.proj-num{position:absolute;left:14px;top:14px;font-size:.75rem;font-weight:600;letter-spacing:.06em;padding:.32rem .6rem;border-radius:999px;background:rgba(11,16,32,.72);color:#fff;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .proj-info{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.15rem 1.3rem 1.3rem 1.4rem}
 .proj-txt{display:flex;flex-direction:column;min-width:0}
 .proj-cat{font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--blue-deep)}
@@ -663,6 +661,76 @@ section{position:relative}
   .assist-panel{position:fixed;left:10px;right:10px;bottom:calc(84px + env(safe-area-inset-bottom));width:auto;height:min(72dvh,560px)}
   }
 
+
+/* ============================================================
+   AI AGENTS + BOOK A CALL
+============================================================ */
+.new-badge{display:inline-block;vertical-align:middle;margin-left:.5rem;font-size:.68rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:.25rem .55rem;border-radius:999px;background:var(--blue);color:#fff;transform:translateY(-3px)}
+.btn .ic-l{width:17px;height:17px;transform:none!important}
+.plan-agent{margin-top:1.25rem;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) auto;gap:2rem 2.5rem;align-items:center;padding:2rem 2.1rem;border-radius:26px;
+  border:1px solid rgba(31,142,252,.35);background:radial-gradient(90% 140% at 0% 0%,rgba(31,142,252,.2),transparent 60%),var(--ink-3)}
+.plan-agent h3{margin-top:1rem;font-size:1.6rem;font-weight:600;letter-spacing:-.03em}
+.plan-agent .plan-blurb{min-height:0}
+.plan-agent .plan-top{justify-content:flex-start}
+.pa-feats{margin:0;padding:0;border:0;grid-template-columns:1fr}
+.pa-price{display:flex;flex-direction:column;align-items:flex-start;min-width:200px}
+.pa-price .price{margin-top:0}
+.pa-price .plan-note b{color:var(--on-ink);font-weight:600}
+.price .per{font-size:1.05rem;font-weight:500;color:var(--on-ink-2);letter-spacing:-.01em}
+.pa-bundle{margin-top:.9rem;display:flex;align-items:center;gap:.45rem;font-size:.86rem;font-weight:500;color:var(--blue-soft)}
+.pa-more{margin-top:.35rem;font-size:.8rem;color:var(--on-ink-2)}
+.pa-bundle svg{width:15px;height:15px;flex:none}
+.pa-price .btn{margin-top:1.2rem;justify-content:center;width:100%}
+.book-card{margin-top:2rem;display:flex;align-items:center;gap:1rem;padding:1rem 1rem 1rem 1.1rem;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid var(--ink-line);max-width:30rem}
+.book-ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;flex:none;background:rgba(31,142,252,.16);color:var(--blue-soft)}
+.book-ic svg{width:20px;height:20px}
+.book-t{font-weight:600;letter-spacing:-.01em}
+.book-s{font-size:.88rem;color:var(--on-ink-2)}
+.book-btn{margin-left:auto;height:44px;padding:0 1.1rem;font-size:.9rem;flex:none}
+.mm-book{margin-top:.6rem;justify-content:center;width:100%}
+
+.book{position:fixed;inset:0;z-index:140;display:grid;place-items:center;padding:20px;visibility:hidden;transition:visibility 0s .35s}
+.book.open{visibility:visible;transition:visibility 0s}
+.book-backdrop{position:absolute;inset:0;background:rgba(6,9,20,.6);opacity:0;transition:opacity .3s}
+.book.open .book-backdrop{opacity:1}
+.book-panel{position:relative;width:min(520px,100%);max-height:calc(100dvh - 40px);overflow-y:auto;overscroll-behavior:contain;border-radius:24px;background:#fff;color:var(--text);
+  padding:1.6rem 1.6rem 1.4rem;box-shadow:0 40px 80px -24px rgba(0,0,0,.5);opacity:0;transform:translateY(16px) scale(.98);transition:opacity .3s var(--ease),transform .45s var(--ease)}
+.book.open .book-panel{opacity:1;transform:none}
+.book-x{position:absolute;right:12px;top:12px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:var(--text-2);transition:background-color .2s}
+.book-x:hover{background:var(--paper-2)}
+.book-x svg{width:19px;height:19px}
+.book-head{display:flex;gap:.9rem;align-items:flex-start;padding-right:2.5rem}
+.book-head .book-ic{background:var(--blue-wash);color:var(--blue-deep)}
+.book-head h2{font-size:1.35rem;font-weight:600;letter-spacing:-.03em;line-height:1.2}
+.book-head p{margin-top:.2rem;font-size:.92rem;color:var(--text-2)}
+.book-form{margin-top:1.3rem;display:grid;gap:.9rem}
+.bf-row{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+.bf label{display:block;font-size:.78rem;font-weight:600;letter-spacing:.02em;color:var(--text-2);margin-bottom:.35rem}
+.bf label span{font-weight:400;color:var(--text-3)}
+.bf input,.bf select,.bf textarea{width:100%;font-size:16px;padding:.7rem .85rem;border-radius:12px;border:1px solid var(--line);background:var(--paper);color:var(--text);font-family:inherit;transition:border-color .2s,box-shadow .2s,background-color .2s}
+.bf select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%234A4E5A' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right .85rem center;padding-right:2.2rem}
+.bf textarea{resize:vertical;min-height:84px}
+.bf input:focus,.bf select:focus,.bf textarea:focus{outline:none;border-color:var(--blue);background:#fff;box-shadow:0 0 0 4px rgba(31,142,252,.14)}
+.book-form .btn{justify-content:center;margin-top:.3rem}
+.bf-status{min-height:1.2em;font-size:.9rem;color:var(--blue-deep)}
+.book-done{text-align:center;padding:1.5rem .5rem .5rem}
+.book-ok{width:56px;height:56px;border-radius:50%;margin:0 auto;display:grid;place-items:center;background:#22b35e;color:#fff}
+.book-ok svg{width:26px;height:26px}
+.book-done h3{margin-top:1rem;font-size:1.3rem;font-weight:600;letter-spacing:-.02em}
+.book-done p{margin-top:.4rem;color:var(--text-2)}
+.book-done .btn{margin-top:1.4rem;--fg:var(--text)}
+@media (max-width:960px){
+  .plan-agent{grid-template-columns:1fr;gap:1.4rem;padding:1.8rem 1.6rem}
+  .pa-price{min-width:0;width:100%}
+}
+@media (max-width:560px){
+  .book{place-items:end center;padding:0}
+  .book-panel{width:100%;border-radius:22px 22px 0 0;max-height:92dvh;padding:1.4rem 1.2rem calc(1.2rem + env(safe-area-inset-bottom));transform:translateY(40px)}
+  .bf-row{grid-template-columns:1fr}
+  .book-card{flex-wrap:wrap}
+  .book-btn{margin-left:0;width:100%;justify-content:center}
+}
+
 /* ============================================================
    LEGAL PAGE (full-screen; inner scroller for iOS)
 ============================================================ */
@@ -731,7 +799,6 @@ section{position:relative}
   .frame{box-shadow:0 18px 36px -20px rgba(0,0,0,.6)}
   .proj{box-shadow:none;transition:none}
   .proj-img .shot{transition:none}
-  .proj-num{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(11,16,32,.85)}
   .btn-primary{box-shadow:0 8px 18px -10px rgba(31,142,252,.6)}
   .hero::after{opacity:.8}
   .sec{contain:layout paint}
@@ -747,7 +814,6 @@ section{position:relative}
 }
 @media (max-width:960px){
   .proj,.proj:nth-child(n){grid-column:span 12}
-  .proj-img{height:clamp(220px,52vw,420px)}
   .nav-pill{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(11,16,32,.94)}
   .nav-links{display:none}
   .burger{display:grid}
@@ -828,6 +894,7 @@ section{position:relative}
             <a class="dd-item" href="#svc-portfolio" role="menuitem"><span class="dd-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 21h8M12 18v3"/></svg></span><span class="dd-txt"><span class="dd-t">Portfolio Websites</span></span></a>
             <a class="dd-item" href="#svc-landing" role="menuitem"><span class="dd-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4.5 12.5h6L11 22l8.5-10.5h-6L13 2z"/></svg></span><span class="dd-txt"><span class="dd-t">Landing Page Apps</span></span></a>
             <a class="dd-item" href="#svc-custom" role="menuitem"><span class="dd-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M14 5l-4 14"/></svg></span><span class="dd-txt"><span class="dd-t">Custom Websites</span></span></a>
+            <a class="dd-item" href="#svc-agents" role="menuitem"><span class="dd-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg></span><span class="dd-txt"><span class="dd-t">AI Agents <em class="dd-pop">New</em></span></span></a>
             <a class="dd-foot" href="#services" role="menuitem">All services <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
           </div>
         </div>
@@ -837,6 +904,7 @@ section{position:relative}
             <a class="dd-item" href="#plan-landing" role="menuitem"><span class="dd-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4.5 12.5h6L11 22l8.5-10.5h-6L13 2z"/></svg></span><span class="dd-txt"><span class="dd-t">Landing Page</span></span><span class="dd-price"><small>from </small>$300</span></a>
             <a class="dd-item" href="#plan-portfolio" role="menuitem"><span class="dd-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 21h8M12 18v3"/></svg></span><span class="dd-txt"><span class="dd-t">Portfolio Site <em class="dd-pop">Popular</em></span></span><span class="dd-price"><small>from </small>$400</span></a>
             <a class="dd-item" href="#plan-custom" role="menuitem"><span class="dd-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M14 5l-4 14"/></svg></span><span class="dd-txt"><span class="dd-t">Custom Build</span></span><span class="dd-price"><small>from </small>$600</span></a>
+            <a class="dd-item" href="#plan-agent" role="menuitem"><span class="dd-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg></span><span class="dd-txt"><span class="dd-t">AI Agent</span></span><span class="dd-price"><small>from </small>$49<small>/mo</small></span></a>
             <a class="dd-foot" href="#pricing" role="menuitem">Compare packages <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
           </div>
         </div>
@@ -868,6 +936,7 @@ section{position:relative}
         <a href="#svc-portfolio">Portfolio Websites</a>
         <a href="#svc-landing">Landing Page Apps</a>
         <a href="#svc-custom">Custom Websites</a>
+        <a href="#svc-agents">AI Agents <span>New</span></a>
       </div></div>
     </div>
     <a href="#process"><span class="idx">02</span>Process</a>
@@ -878,6 +947,7 @@ section{position:relative}
         <a href="#plan-landing">Landing Page <span>from $300</span></a>
         <a href="#plan-portfolio">Portfolio Site <span>from $400</span></a>
         <a href="#plan-custom">Custom Build <span>from $600</span></a>
+        <a href="#plan-agent">AI Agent <span>from $49/mo + setup</span></a>
       </div></div>
     </div>
     <a href="#testimonials"><span class="idx">05</span>Testimonials</a>
@@ -885,6 +955,7 @@ section{position:relative}
     <a href="#faq"><span class="idx">07</span>FAQ</a>
   </nav>
   <a href="#contact" class="btn btn-primary mm-cta">Start a project <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+  <a href="#book" class="btn btn-ghost mm-book" data-book><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="ic-l"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>Book a call</a>
   <div class="mm-foot"><span>aregubq@gmail.com</span><span>© 2026 Geez Labs</span></div>
 </div>
 
@@ -902,7 +973,7 @@ section{position:relative}
     <p class="hero-sub">Clean, conversion-focused websites for small businesses and standout portfolios for individuals — designed with intent, engineered to perform.</p>
     <div class="hero-actions">
       <a href="#contact" class="btn btn-primary">Start a project <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-      <a href="#work" class="btn btn-ghost">View work</a>
+      <a href="#book" class="btn btn-ghost" data-book><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="ic-l"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>Book a call</a>
     </div>
     <div class="hero-stats">
       <div class="stat"><div class="n"><span class="count" data-to="20" data-suffix="+">20+</span></div><div class="l">Sites shipped</div></div>
@@ -962,7 +1033,7 @@ section{position:relative}
     <div class="svc-aside rv">
       <span class="eyebrow">What we do</span>
       <h2 class="h2">Focused services, built to <span class="serif">perform.</span></h2>
-      <p class="lede">Three core offerings for small businesses and individuals — each handled end-to-end, from strategy to clean, accessible code.</p>
+      <p class="lede">Four core offerings for small businesses and individuals — each handled end-to-end, from strategy to clean, accessible code.</p>
       <a href="#contact" class="btn btn-primary">Start a project <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
     </div>
     <div class="svc-list">
@@ -992,6 +1063,15 @@ section{position:relative}
           <div class="tags"><span>Bespoke UX</span><span>Integrations</span><span>Performance</span></div>
         </div>
         <div class="svc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M14 5l-4 14"/></svg></div>
+      </article>
+      <article class="svc-row rv" id="svc-agents">
+        <div class="svc-num">04</div>
+        <div>
+          <h3>AI Agents <span class="new-badge">New</span></h3>
+          <p>An AI front desk for your website. It answers visitor questions, shares your hours and prices, books appointments and hands off to you when a person is needed.</p>
+          <div class="tags"><span>Website chat</span><span>Bookings</span><span>Owner hand-off</span></div>
+        </div>
+        <div class="svc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg></div>
       </article>
     </div>
   </div>
@@ -1039,28 +1119,28 @@ section{position:relative}
     </div>
     <div class="work-grid">
       <a class="proj rv" href="https://www.birukaregu.com/" target="_blank" rel="noopener noreferrer" aria-label="Biruk Aregu portfolio — opens in a new tab">
-        <div class="proj-img"><img class="shot" src="images/biruk.webp" alt="Screenshot of birukaregu.com homepage" width="1100" height="774" loading="lazy" decoding="async" /><span class="proj-num">01</span></div>
+        <div class="proj-img"><img class="shot" src="images/biruk.webp" alt="Screenshot of birukaregu.com homepage" width="1100" height="774" loading="lazy" decoding="async" /></div>
         <div class="proj-info">
           <div class="proj-txt"><span class="proj-cat">Portfolio</span><span class="proj-title">Biruk Aregu</span><span class="proj-dom">birukaregu.com</span></div>
           <span class="proj-go" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span>
         </div>
       </a>
       <a class="proj rv" style="--d:.08s" href="https://www.girumhomemodel.com/" target="_blank" rel="noopener noreferrer" aria-label="Girum Home Modeling landing page — opens in a new tab">
-        <div class="proj-img"><img class="shot" src="images/girum.webp" alt="Screenshot of the Girum Home Modeling landing page" width="1000" height="688" loading="lazy" decoding="async" /><span class="proj-num">02</span></div>
+        <div class="proj-img"><img class="shot" src="images/girum.webp" alt="Screenshot of the Girum Home Modeling landing page" width="1000" height="688" loading="lazy" decoding="async" /></div>
         <div class="proj-info">
           <div class="proj-txt"><span class="proj-cat">Landing Page</span><span class="proj-title">Girum Home Modeling</span><span class="proj-dom">girumhomemodel.com</span></div>
           <span class="proj-go" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span>
         </div>
       </a>
       <a class="proj rv" href="https://techpro369.github.io/AdeyCafe/" target="_blank" rel="noopener noreferrer" aria-label="Adey Cafe Ethiopian Kitchen — opens in a new tab">
-        <div class="proj-img"><img class="shot" src="images/adey.webp" alt="Screenshot of Adey Cafe Ethiopian Kitchen homepage" width="1000" height="687" loading="lazy" decoding="async" /><span class="proj-num">03</span></div>
+        <div class="proj-img"><img class="shot" src="images/adey.webp" alt="Screenshot of Adey Cafe Ethiopian Kitchen homepage" width="1000" height="687" loading="lazy" decoding="async" /></div>
         <div class="proj-info">
           <div class="proj-txt"><span class="proj-cat">Hospitality</span><span class="proj-title">Adey Cafe</span><span class="proj-dom">techpro369.github.io/AdeyCafe</span></div>
           <span class="proj-go" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span>
         </div>
       </a>
       <a class="proj rv" style="--d:.08s" href="https://soliyanagura.com/" target="_blank" rel="noopener noreferrer" aria-label="Soliyana Gurara portfolio — opens in a new tab">
-        <div class="proj-img"><img class="shot" src="images/soliyana.webp" alt="Screenshot of soliyanagura.com homepage" width="1000" height="688" loading="lazy" decoding="async" /><span class="proj-num">04</span></div>
+        <div class="proj-img"><img class="shot" src="images/soliyana.webp" alt="Screenshot of soliyanagura.com homepage" width="1000" height="688" loading="lazy" decoding="async" /></div>
         <div class="proj-info">
           <div class="proj-txt"><span class="proj-cat">Portfolio</span><span class="proj-title">Soliyana Gurara</span><span class="proj-dom">soliyanagura.com</span></div>
           <span class="proj-go" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span>
@@ -1124,6 +1204,27 @@ section{position:relative}
         <a href="#contact" class="btn btn-ghost" data-type="Custom website">Start here</a>
       </article>
     </div>
+    <article class="plan-agent rv" id="plan-agent">
+      <div class="pa-main">
+        <div class="plan-top"><span class="plan-step">04</span><span class="badge">New</span></div>
+        <h3>AI Front Desk Agent</h3>
+        <p class="plan-blurb">A chat agent for your website that answers questions, shares your hours and prices, books appointments and hands off to you.</p>
+      </div>
+      <ul class="feats pa-feats">
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Website chat, day and night</li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Up to 300 chats a month</li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Set up with your hours, prices &amp; FAQs</li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Appointment booking</li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Hands off to you by email</li>
+      </ul>
+      <div class="pa-price">
+        <div class="price"><span class="from">from</span><span class="amt">$49</span><span class="per">/month</span></div>
+        <p class="plan-note">+ $199 one-time setup</p>
+        <p class="pa-bundle"><svg aria-hidden="true"><use href="#i-check"/></svg>Add it to any website plan</p>
+        <p class="pa-more">Bigger plans for busy shops</p>
+        <a href="#contact" class="btn btn-light" data-type="AI agent">Start here <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+    </article>
     <p class="plans-foot rv">Not sure which fits? <a href="#contact">Tell me about your project</a> and I'll recommend the right path.</p>
   </div>
 </section>
@@ -1289,6 +1390,11 @@ section{position:relative}
       <span class="eyebrow">Contact</span>
       <h2>Let's build something worth <span class="serif">shipping.</span></h2>
       <a href="mailto:aregubq@gmail.com" class="mail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>aregubq@gmail.com</a>
+      <div class="book-card">
+        <span class="book-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></span>
+        <div><div class="book-t">Prefer to talk it through?</div><div class="book-s">Pick a day and time for a 30-minute call.</div></div>
+        <a href="#book" class="btn btn-light book-btn" data-book>Book a call</a>
+      </div>
       <ul class="promise">
         <li><svg aria-hidden="true"><use href="#i-check"/></svg>A fixed, transparent quote up front</li>
         <li><svg aria-hidden="true"><use href="#i-check"/></svg>You work directly with the person building your site</li>
@@ -1310,6 +1416,7 @@ section{position:relative}
           <label class="choice"><input type="radio" name="project-type" value="Portfolio website" /><span>Portfolio</span></label>
           <label class="choice"><input type="radio" name="project-type" value="Landing page app" /><span>Landing Page</span></label>
           <label class="choice"><input type="radio" name="project-type" value="Custom website" /><span>Custom Website</span></label>
+          <label class="choice"><input type="radio" name="project-type" value="AI agent" /><span>AI Agent</span></label>
           <label class="choice"><input type="radio" name="project-type" value="Not sure yet" /><span>Not sure yet</span></label>
         </div>
       </div>
@@ -1351,6 +1458,49 @@ section{position:relative}
     <div class="foot-bottom"><span>© 2026 Geez Labs · Designed &amp; built in Philadelphia.</span><span>aregubq@gmail.com</span></div>
   </div>
 </footer>
+
+<!-- ===================== BOOK A CALL ===================== -->
+<div class="book" id="book" role="dialog" aria-modal="true" aria-labelledby="bookTitle" aria-hidden="true">
+  <div class="book-backdrop" data-book-close></div>
+  <div class="book-panel" data-lenis-prevent>
+    <button class="book-x" type="button" data-book-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+    <div class="book-head">
+      <span class="book-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></span>
+      <div><h2 id="bookTitle">Book a 30-minute call</h2><p>Pick a time that suits you. You'll get an email to confirm it.</p></div>
+    </div>
+    <form id="bookForm" class="book-form" novalidate>
+      <div class="bf-row">
+        <div class="bf"><label for="bName">Name</label><input id="bName" name="name" type="text" autocomplete="name" placeholder="Your name" required /></div>
+        <div class="bf"><label for="bEmail">Email</label><input id="bEmail" name="email" type="email" autocomplete="email" placeholder="you@company.com" required /></div>
+      </div>
+      <div class="bf"><label for="bBiz">Business <span>optional</span></label><input id="bBiz" name="business" type="text" autocomplete="organization" placeholder="Business or project name" /></div>
+      <div class="bf-row">
+        <div class="bf"><label for="bDay">Preferred day</label><input id="bDay" name="preferred-day" type="date" required /></div>
+        <div class="bf"><label for="bTime">Preferred time</label>
+          <select id="bTime" name="preferred-time" required>
+            <option value="">Choose a time</option>
+            <option>Morning (9 AM–12 PM)</option>
+            <option>Afternoon (12–4 PM)</option>
+            <option>Evening (4–7 PM)</option>
+          </select>
+        </div>
+      </div>
+      <div class="bf"><label for="bNote">What would you like to talk about? <span>optional</span></label><textarea id="bNote" name="message" rows="3" placeholder="A new site, a redesign, an AI agent…"></textarea></div>
+      <input type="hidden" name="time-zone" id="bTz" />
+      <input type="hidden" name="request-type" value="Call request" />
+      <input type="hidden" name="_subject" value="New call request from the Geez Labs website" />
+      <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+      <button type="submit" class="btn btn-primary">Request this time <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      <p class="bf-status" id="bookStatus" role="status" aria-live="polite"></p>
+    </form>
+    <div class="book-done" id="bookDone" hidden>
+      <span class="book-ok" aria-hidden="true"><svg><use href="#i-check"/></svg></span>
+      <h3>Request sent</h3>
+      <p id="bookDoneText">You'll get an email to confirm the time.</p>
+      <button type="button" class="btn btn-ghost" data-book-close>Close</button>
+    </div>
+  </div>
+</div>
 
 <!-- ===================== ASSISTANT ===================== -->
 <div class="assist" id="assist">
@@ -1713,12 +1863,14 @@ section{position:relative}
     var started = false, isOpen = false;
     var CTA = '<br><button class="act" type="button" data-go="#contact">Start a project</button>';
     var KB = [
-      { k:['price','pricing','cost','how much','budget','quote','cheap','expensive','$','fee','rate'], a:'Packages start at <b>$300</b> for a landing page, <b>$400</b> for a portfolio site (most popular) and <b>$600</b> for a custom build. Most projects land between $300 and $5,000, and you get a fixed, transparent quote up front.' + CTA },
+      { k:['ai','agent','agents','chatbot','bot','front desk','automation','automate','assistant for my','24/7'], a:'The <b>AI Front Desk Agent</b> is a chat agent for your business website. It answers visitor questions, shares your hours and prices, books appointments and hands off to you by email when a person is needed. It starts <b>from $49/month</b> for up to 300 chats a month, plus a <b>$199</b> one-time setup. Busier shops can move to a bigger plan, and you can add it to any website plan.' + CTA },
+      { k:['book','call','meeting','schedule','consultation','zoom','phone call'], a:'You can book a 30-minute call: pick a time that suits you, and you\'ll get an email to confirm it.<br><button class="act" type="button" data-book>Book a call</button>' },
+      { k:['price','pricing','cost','how much','budget','quote','cheap','expensive','$','fee','rate'], a:'Packages start at <b>$300</b> for a landing page, <b>$400</b> for a portfolio site (most popular) and <b>$600</b> for a custom build. The <b>AI Front Desk Agent</b> starts from <b>$49/month</b> for up to 300 chats, plus a $199 setup. Most projects land between $300 and $5,000, and you get a fixed, transparent quote up front.' + CTA },
       { k:['how long','timeline','time','weeks','fast','quick','deadline','turnaround','when'], a:'Most landing pages take 1–2 weeks, and a full portfolio or multi-page site usually takes 3–5 weeks. You get a clear schedule before work begins.' },
-      { k:['service','offer','what do you do','build','make','help with'], a:'Geez Labs does three things:<ul><li>Portfolio websites</li><li>Landing page apps for small businesses</li><li>Custom websites with integrations</li></ul>Each is handled end to end, from strategy to clean, accessible code.' },
+      { k:['service','offer','what do you do','build','make','help with'], a:'Geez Labs does four things:<ul><li>Portfolio websites</li><li>Landing page apps for small businesses</li><li>Custom websites with integrations</li><li>AI front desk agents for business websites</li></ul>Each is handled end to end, from strategy to clean, accessible code.' },
       { k:['portfolio'], a:'A <b>Portfolio Site starts at $400</b>: multi-section layout, custom design and animations, a project showcase, and SEO and performance tuning.' + CTA },
       { k:['landing'], a:'A <b>Landing Page starts at $300</b>: single-page design, mobile responsive, contact form and call to action, and basic SEO setup.' + CTA },
-      { k:['custom','app','integration','multi-page','ecommerce','booking'], a:'A <b>Custom Build starts at $600</b>: bespoke architecture, custom interactions, integrations and forms, and ongoing support options. It\'s scoped to exactly what you need.' + CTA },
+      { k:['custom','app','integration','multi-page','ecommerce'], a:'A <b>Custom Build starts at $600</b>: bespoke architecture, custom interactions, integrations and forms, and ongoing support options. It\'s scoped to exactly what you need.' + CTA },
       { k:['tech','stack','react','next','wordpress','wix','squarespace','html','javascript','framework','builder'], a:'Sites are custom-built in HTML, CSS and JavaScript, with React or Next.js when a project needs a more app-like build. No heavy page builders or bloated plugins.' },
       { k:['maintain','maintenance','care','update','support','backup'], a:'Yes. Optional monthly care plans cover updates, backups, security checks, small content edits and performance monitoring.' },
       { k:['redesign','existing','old site','current site','revamp'], a:'Yes, redesigns are a big part of the work: an audit of your current site, keeping what works, a modern look and structure, better speed, and your existing SEO protected.' },
@@ -1731,12 +1883,12 @@ section{position:relative}
       { k:['work','example','sample','project','previous','clients','showcase'], a:'Recent builds include portfolios for Biruk Aregu and Soliyana Gurara, a landing page for Girum Home Modeling, and the Adey Cafe restaurant site.<br><button class="act" type="button" data-go="#work">See the work</button>' },
       { k:['process','step','how does it work','how it works'], a:'A typical landing page runs: <b>Day 1</b> brief received, <b>Day 3</b> design approved, <b>Day 9</b> built and tested, <b>Day 12</b> launched. You share the brief and approve the design; Geez Labs handles design, build and launch.' },
       { k:['who','founder','biruk','about','team','agency'], a:'Geez Labs is a small, independent studio founded by Biruk Aregu. You work directly with the person designing and building your site, with no account managers or hand-offs.' },
-      { k:['contact','email','talk','call','human','person','reach','message'], a:'You can email <a href="mailto:aregubq@gmail.com">aregubq@gmail.com</a> or send a message through the contact form.' + CTA },
+      { k:['contact','email','talk','human','person','reach','message'], a:'You can email <a href="mailto:aregubq@gmail.com">aregubq@gmail.com</a> or send a message through the contact form.' + CTA },
       { k:['hi','hello','hey','selam','salam','good morning','good evening'], a:'Hi! Ask me anything about services, pricing, timelines or how a project works.' },
       { k:['thank','thanks','great','awesome','cool'], a:'You\'re welcome! Anything else you\'d like to know?' }
     ];
     var FALLBACK = 'I\'m not sure about that one. Biruk can answer it directly at <a href="mailto:aregubq@gmail.com">aregubq@gmail.com</a>, or you can send a message through the form.' + CTA;
-    var CHIPS = ['Pricing', 'How long does it take?', 'Do I own the code?', 'See your work', 'Start a project'];
+    var CHIPS = ['Pricing', 'AI agents', 'How long does it take?', 'Book a call', 'See your work'];
 
     function answer(q){
       var t = ' ' + q.toLowerCase().replace(/[^a-z0-9$ ]+/g, ' ').replace(/\s+/g, ' ') + ' ';
@@ -1800,6 +1952,123 @@ section{position:relative}
       scrollToEl(document.querySelector(b.getAttribute('data-go')));
     });
     document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && isOpen) { setOpen(false); btn.focus(); } });
+  })();
+
+  /* ---------- Book a call ----------
+     Every "Book a call" button opens this Calendly page in a popup over the site.
+     Calendly's script loads only when someone is about to book, so it never slows the page.
+     This is the 30-minute meeting link, so visitors go straight to picking a time.
+     To show your full Calendly page instead, use https://calendly.com/aregubq
+     If Calendly can't load, the link opens in a new tab, or the built-in form below shows. */
+  var BOOKING_URL = 'https://calendly.com/aregubq/30min';
+  var CAL = { state: 'idle', wait: [] };
+  function calLoad(){
+    if (CAL.state !== 'idle') return;
+    CAL.state = 'loading';
+    var css = document.createElement('link'); css.rel = 'stylesheet';
+    css.href = 'https://assets.calendly.com/assets/external/widget.css';
+    document.head.appendChild(css);
+    var s = document.createElement('script'); s.async = true;
+    s.src = 'https://assets.calendly.com/assets/external/widget.js';
+    function fin(ok){
+      if (CAL.state !== 'loading') return;
+      CAL.state = ok && window.Calendly && Calendly.initPopupWidget ? 'ready' : 'failed';
+      var w = CAL.wait; CAL.wait = []; w.forEach(function(f){ f(CAL.state === 'ready'); });
+    }
+    s.onload = function(){ fin(true); }; s.onerror = function(){ fin(false); };
+    setTimeout(function(){ fin(false); }, 8000);
+    document.head.appendChild(s);
+  }
+  function calWhen(cb){ if (CAL.state === 'ready' || CAL.state === 'failed') cb(CAL.state === 'ready'); else { CAL.wait.push(cb); calLoad(); } }
+  if (BOOKING_URL) {
+    ['pointerover', 'focusin', 'touchstart'].forEach(function(ev){
+      document.addEventListener(ev, function(e){ if (e.target.closest && e.target.closest('[data-book]')) calLoad(); }, { passive: true });
+    });
+  }
+  function calPopup(){
+    if (menuOpen) setMenu(false);
+    if (lenis) lenis.stop();
+    Calendly.initPopupWidget({ url: BOOKING_URL });
+    var mo = new MutationObserver(function(){
+      if (!document.querySelector('.calendly-overlay')) { mo.disconnect(); if (lenis) lenis.start(); }
+    });
+    mo.observe(document.body, { childList: true, subtree: true });
+  }
+
+  (function(){
+    var modal = document.getElementById('book');
+    if (!modal) return;
+    var form = document.getElementById('bookForm'), done = document.getElementById('bookDone');
+    var status = document.getElementById('bookStatus'), day = document.getElementById('bDay');
+    var lastFocus = null;
+    try { document.getElementById('bTz').value = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+    function iso(d){ return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+    var today = new Date(); day.min = iso(today);
+    var max = new Date(); max.setDate(max.getDate() + 60); day.max = iso(max);
+    function open(){
+      if (BOOKING_URL) {
+        if (CAL.state === 'ready') { calPopup(); return; }
+        if (CAL.state === 'failed') { window.open(BOOKING_URL, '_blank', 'noopener'); return; }
+        calWhen(function(ok){ if (ok) calPopup(); else openForm(); });
+        return;
+      }
+      openForm();
+    }
+    function openForm(){
+      lastFocus = document.activeElement;
+      if (menuOpen) setMenu(false);
+      modal.classList.add('open'); modal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      if (lenis) lenis.stop();
+      setTimeout(function(){ (form.hidden ? done.querySelector('button') : document.getElementById('bName')).focus({ preventScroll: true }); }, 120);
+    }
+    function close(){
+      modal.classList.remove('open'); modal.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+      if (lenis) lenis.start();
+      if (!form.hidden) {} else { setTimeout(function(){ form.hidden = false; done.hidden = true; }, 400); }
+      if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+    }
+    document.addEventListener('click', function(e){
+      var b = e.target.closest('[data-book]');
+      if (b) { e.preventDefault(); e.stopPropagation(); open(); return; }
+      if (e.target.closest('[data-book-close]')) close();
+    }, true);
+    document.addEventListener('keydown', function(e){
+      if (!modal.classList.contains('open')) return;
+      if (e.key === 'Escape') { e.stopPropagation(); close(); }
+      if (e.key === 'Tab') {
+        var f = Array.prototype.filter.call(modal.querySelectorAll('button,input,select,textarea,a[href]'), function(el){ return el.offsetParent !== null && el.tabIndex !== -1; });
+        if (!f.length) return;
+        if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+        else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+      }
+    }, true);
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var name = form.querySelector('#bName').value.trim(), email = form.querySelector('#bEmail').value.trim();
+      if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !day.value || !form.querySelector('#bTime').value) {
+        status.textContent = 'Please add your name, a valid email, a day and a time.'; return;
+      }
+      var btn = form.querySelector('button[type="submit"]'), label = btn.innerHTML;
+      btn.disabled = true; btn.textContent = 'Sending\u2026'; status.textContent = '';
+      fetch(FORMSPREE_ENDPOINT, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } })
+        .then(function(res){
+          if (res.ok) {
+            var d = new Date(day.value + 'T12:00:00');
+            document.getElementById('bookDoneText').textContent = 'Thanks, ' + name.split(' ')[0] + '. You asked for ' +
+              d.toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' }) + ', ' + (function(v){ return v.charAt(0).toLowerCase() + v.slice(1); })(form.querySelector('#bTime').value) +
+              '. You\'ll get an email at ' + email + ' to confirm the time.';
+            form.reset(); form.hidden = true; done.hidden = false; done.querySelector('button').focus();
+          } else {
+            return res.json().then(function(data){
+              status.textContent = data && data.errors && data.errors.length ? data.errors.map(function(x){ return x.message; }).join(', ') : 'Something went wrong. Please email aregubq@gmail.com instead.';
+            });
+          }
+        })
+        .catch(function(){ status.textContent = 'Network error. Please email aregubq@gmail.com instead.'; })
+        .then(function(){ btn.disabled = false; btn.innerHTML = label; });
+    });
   })();
 
   /* ---------- Legal full-screen page ---------- */
