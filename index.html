@@ -618,6 +618,11 @@ section{position:relative}
 .wordmark{font-size:clamp(4.5rem,19vw,17rem);font-weight:700;letter-spacing:-.07em;line-height:.8;text-align:center;white-space:nowrap;
   color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.12);user-select:none;margin-bottom:-.06em}
 .wordmark .geez{-webkit-text-stroke:0;color:rgba(31,142,252,.35);font-size:.3em;vertical-align:super;letter-spacing:0}
+.halftone{position:relative;margin-top:.5rem}
+.halftone canvas{display:none;width:100%;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
+.halftone.ht-on canvas{display:block}
+.halftone.ht-on .wordmark{display:none}
+.halftone.ht-cursor canvas{cursor:none}
 .foot-bottom{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:1.6rem 0 calc(1.6rem + env(safe-area-inset-bottom));border-top:1px solid var(--ink-line);font-size:.86rem;color:var(--on-ink-3)}
 
 
@@ -1450,7 +1455,7 @@ section{position:relative}
         <div class="foot-col"><h4>Legal</h4><a href="#privacy" data-legal="privacy">Privacy Policy</a><a href="#terms" data-legal="terms">Terms of Service</a><a href="#cookies" data-legal="cookies">Cookie Policy</a></div>
       </nav>
     </div>
-    <div class="wordmark" aria-hidden="true">Geez Labs</div>
+    <div class="halftone" id="halftone" aria-hidden="true"><canvas></canvas><div class="wordmark">Geez Labs</div></div>
     <div class="foot-bottom"><span>© 2026 Geez Labs · Designed &amp; built in Philadelphia.</span><span>aregubq@gmail.com</span></div>
   </div>
 </footer>
@@ -1659,6 +1664,115 @@ section{position:relative}
   if (marq && 'IntersectionObserver' in window) {
     new IntersectionObserver(function(en){ marq.classList.toggle('off', !en[0].isIntersecting); }).observe(marq);
   }
+
+  /* ---------- Footer: interactive halftone "GeezLabs" ----------
+     The word is drawn into a hidden canvas, then rebuilt as a grid of small dots.
+     Dots near the pointer are pushed away and spring back. "Geez" is soft white
+     and "Labs" is blue, like the logo. If anything fails, the outlined word stays. */
+  (function(){
+    var box = document.getElementById('halftone');
+    if (!box || !box.querySelector('canvas').getContext) return;
+    var cv = box.querySelector('canvas'), ctx = cv.getContext('2d');
+    var W = 0, H = 0, dpr = 1, gap = 8, rad = 1.5, n = 0, split = 0;
+    var hx, hy, x, y, vx, vy, isLabs;
+    var px = -9999, py = -9999, inside = false, showCursor = false;
+    var running = false, visible = false, ready = false;
+    var R = 78;
+    function build(){
+      W = box.clientWidth; if (!W) return;
+      dpr = Math.min(2, window.devicePixelRatio || 1);
+      gap = Math.max(3.8, Math.min(8, W / 140));
+      rad = Math.max(1, gap * 0.19);
+      R = Math.max(48, Math.min(78, W / 14));
+      var off = document.createElement('canvas'), o = off.getContext('2d');
+      var font = function(sz){ return '700 ' + sz + 'px "Inter Tight", system-ui, sans-serif'; };
+      o.font = font(100);
+      if ('letterSpacing' in o) o.letterSpacing = '-4px';
+      var w100 = o.measureText('GeezLabs').width;
+      var fs = Math.floor((W * 0.985) / w100 * 100);
+      H = Math.round(fs * 0.86);
+      off.width = W; off.height = H;
+      o.font = font(fs);
+      if ('letterSpacing' in o) o.letterSpacing = (-fs * 0.04) + 'px';
+      o.textBaseline = 'alphabetic'; o.fillStyle = '#000';
+      var tw = o.measureText('GeezLabs').width, sx = (W - tw) / 2, base = Math.round(H * 0.8);
+      split = sx + o.measureText('Geez').width;
+      o.fillText('GeezLabs', sx, base);
+      var data = o.getImageData(0, 0, W, H).data, pts = [];
+      for (var yy = gap / 2; yy < H; yy += gap) {
+        for (var xx = gap / 2; xx < W; xx += gap) {
+          if (data[((yy | 0) * W + (xx | 0)) * 4 + 3] > 128) pts.push(xx, yy);
+        }
+      }
+      n = pts.length / 2;
+      hx = new Float32Array(n); hy = new Float32Array(n); x = new Float32Array(n); y = new Float32Array(n);
+      vx = new Float32Array(n); vy = new Float32Array(n); isLabs = new Uint8Array(n);
+      for (var i = 0; i < n; i++) { hx[i] = x[i] = pts[i * 2]; hy[i] = y[i] = pts[i * 2 + 1]; isLabs[i] = hx[i] > split ? 1 : 0; }
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); cv.style.height = H + 'px';
+      ready = true; box.classList.add('ht-on');
+      draw();
+    }
+    function draw(){
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, W, H);
+      for (var pass = 0; pass < 2; pass++) {
+        ctx.beginPath();
+        for (var i = 0; i < n; i++) {
+          if (isLabs[i] !== pass) continue;
+          ctx.moveTo(x[i] + rad, y[i]); ctx.arc(x[i], y[i], rad, 0, 6.2832);
+        }
+        ctx.fillStyle = pass ? 'rgba(64,156,255,.8)' : 'rgba(255,255,255,.5)';
+        ctx.fill();
+      }
+      if (showCursor && inside) {
+        ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(px, py, 7, 0, 6.2832); ctx.fill();
+        ctx.save(); ctx.setLineDash([3, 4]); ctx.strokeStyle = 'rgba(255,255,255,.85)'; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.arc(px, py, 16, 0, 6.2832); ctx.stroke(); ctx.restore();
+      }
+    }
+    function step(){
+      if (!running) return;
+      var moving = false, R2 = R * R;
+      for (var i = 0; i < n; i++) {
+        if (inside) {
+          var dx = x[i] - px, dy = y[i] - py, d2 = dx * dx + dy * dy;
+          if (d2 < R2 && d2 > 0.01) {
+            var d = Math.sqrt(d2), f = (1 - d / R) * 2.2;
+            vx[i] += dx / d * f; vy[i] += dy / d * f;
+          }
+        }
+        vx[i] = (vx[i] + (hx[i] - x[i]) * 0.055) * 0.86;
+        vy[i] = (vy[i] + (hy[i] - y[i]) * 0.055) * 0.86;
+        x[i] += vx[i]; y[i] += vy[i];
+        if (!moving && (Math.abs(vx[i]) > 0.02 || Math.abs(vy[i]) > 0.02 || Math.abs(hx[i] - x[i]) > 0.05 || Math.abs(hy[i] - y[i]) > 0.05)) moving = true;
+      }
+      draw();
+      if ((moving || inside) && visible) requestAnimationFrame(step);
+      else running = false;
+    }
+    function kick(){ if (!running && ready && !reduced && visible) { running = true; requestAnimationFrame(step); } }
+    function setPos(e){
+      var r = cv.getBoundingClientRect();
+      px = e.clientX - r.left; py = e.clientY - r.top;
+      inside = px >= 0 && py >= 0 && px <= r.width && py <= r.height;
+    }
+    cv.addEventListener('pointermove', function(e){ showCursor = e.pointerType === 'mouse'; box.classList.toggle('ht-cursor', showCursor); setPos(e); kick(); }, { passive: true });
+    cv.addEventListener('pointerdown', function(e){ showCursor = e.pointerType === 'mouse'; setPos(e); kick(); }, { passive: true });
+    function leave(){ inside = false; px = py = -9999; if (ready && !running) draw(); kick(); }
+    cv.addEventListener('pointerleave', leave);
+    cv.addEventListener('pointercancel', leave);
+    cv.addEventListener('pointerup', function(e){ if (e.pointerType !== 'mouse') leave(); });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function(en){ visible = en[0].isIntersecting; if (visible) kick(); }, { rootMargin: '100px 0px' }).observe(box);
+    } else visible = true;
+    var rt = null, lastW = 0;
+    function onResize(){ clearTimeout(rt); rt = setTimeout(function(){ if (box.clientWidth !== lastW) { lastW = box.clientWidth; build(); } }, 150); }
+    window.addEventListener('resize', onResize);
+    var go = function(){ lastW = box.clientWidth; try { build(); } catch (err) { box.classList.remove('ht-on'); } };
+    if (document.fonts && document.fonts.load) {
+      document.fonts.load('700 100px "Inter Tight"').then(go, go);
+    } else go();
+  })();
 
   /* ---------- Hero showcase: rotate screenshots ---------- */
   var shots = Array.prototype.slice.call(document.querySelectorAll('#stageScreen .shot'));
