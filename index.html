@@ -414,6 +414,12 @@ section{position:relative}
 .svc-row p{margin-top:.8rem;color:var(--text-2);max-width:31rem}
 .tags{margin-top:1.2rem;display:flex;flex-wrap:wrap;gap:.45rem}
 .tags span{font-size:.8rem;font-weight:500;padding:.32rem .75rem;border-radius:999px;background:var(--white);border:1px solid var(--line);color:var(--text-2)}
+.tags .soon{display:inline-flex;align-items:center;gap:.35rem;background:transparent;border-style:dashed;color:var(--text-3)}
+.tags .soon svg{width:12px;height:12px}
+.soon em{font-style:normal;font-size:.62rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:.1rem .4rem;border-radius:999px;background:var(--blue-wash);color:var(--blue-deep)}
+.pa-feats li.soon{color:var(--on-ink-3)}
+.pa-feats li.soon svg{width:15px;height:15px;opacity:.7}
+.pa-feats li.soon em{background:rgba(31,142,252,.16);color:var(--blue-soft)}
 .svc-ic{width:58px;height:58px;border-radius:16px;display:grid;place-items:center;background:var(--ink);color:var(--blue-soft)}
 .svc-ic svg{width:26px;height:26px}
 
@@ -1070,7 +1076,7 @@ section{position:relative}
         <div>
           <h3>AI Agents <span class="new-badge">New</span></h3>
           <p>An AI front desk for your website. It answers visitor questions, shares your hours and prices, books appointments and hands off to you when a person is needed.</p>
-          <div class="tags"><span>Website chat</span><span>Bookings</span><span>Owner hand-off</span></div>
+          <div class="tags"><span>Website chat</span><span>Bookings</span><span>Owner hand-off</span><span class="soon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Phone answering <em>Coming soon</em></span></div>
         </div>
         <div class="svc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg></div>
       </article>
@@ -1217,6 +1223,7 @@ section{position:relative}
         <li><svg aria-hidden="true"><use href="#i-check"/></svg>Set up with your hours, prices &amp; FAQs</li>
         <li><svg aria-hidden="true"><use href="#i-check"/></svg>Appointment booking</li>
         <li><svg aria-hidden="true"><use href="#i-check"/></svg>Hands off to you by email</li>
+        <li class="soon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Phone answering <em>Coming soon</em></li>
       </ul>
       <div class="pa-price">
         <div class="price"><span class="from">from</span><span class="amt">$49</span><span class="per">/month</span></div>
@@ -1951,7 +1958,7 @@ section{position:relative}
     var started = false, isOpen = false;
     var CTA = '<br><button class="act" type="button" data-go="#contact">Start a project</button>';
     var KB = [
-      { k:['ai','agent','agents','chatbot','bot','front desk','automation','automate','assistant for my','24/7'], a:'The <b>AI Front Desk Agent</b> is a chat agent for your business website. It answers visitor questions, shares your hours and prices, books appointments and hands off to you by email when a person is needed. It starts <b>from $49/month</b> for up to 300 chats a month, plus a <b>$199</b> one-time setup. Busier shops can move to a bigger plan, and you can add it to any website plan.' + CTA },
+      { k:['ai','agent','agents','chatbot','bot','front desk','automation','automate','assistant for my','24/7'], a:'The <b>AI Front Desk Agent</b> is a chat agent for your business website. It answers visitor questions, shares your hours and prices, books appointments and hands off to you by email when a person is needed. It starts <b>from $49/month</b> for up to 300 chats a month, plus a <b>$199</b> one-time setup. Busier shops can move to a bigger plan, and you can add it to any website plan. Phone answering is coming soon.' + CTA },
       { k:['book','call','meeting','schedule','consultation','zoom','phone call'], a:'You can book a 30-minute call: pick a time that suits you, and you\'ll get an email to confirm it.<br><button class="act" type="button" data-book>Book a call</button>' },
       { k:['price','pricing','cost','how much','budget','quote','cheap','expensive','$','fee','rate'], a:'Packages start at <b>$300</b> for a landing page, <b>$400</b> for a portfolio site (most popular) and <b>$600</b> for a custom build. The <b>AI Front Desk Agent</b> starts from <b>$49/month</b> for up to 300 chats, plus a $199 setup. Most projects land between $300 and $5,000, and you get a fixed, transparent quote up front.' + CTA },
       { k:['how long','timeline','time','weeks','fast','quick','deadline','turnaround','when'], a:'Most landing pages take 1–2 weeks, and a full portfolio or multi-page site usually takes 3–5 weeks. You get a clear schedule before work begins.' },
