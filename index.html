@@ -117,11 +117,11 @@
 ============================================================ */
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:96px}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;overflow-x:hidden;overflow-x:clip;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{
   font-family:var(--sans);font-size:17px;line-height:1.6;color:var(--text);
   background:var(--paper);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
-  overflow-x:hidden;overflow-x:clip;
+  overflow-x:clip;position:relative;
 }
 img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
@@ -377,7 +377,7 @@ section{position:relative}
 
 /* Marquee band */
 .band{background:var(--ink);color:var(--on-ink);position:relative;z-index:2;border-bottom:1px solid var(--ink-line)}
-.marquee{overflow:hidden;padding:1.6rem 0;position:relative;width:calc(100% - 2 * var(--gut));max-width:calc(var(--maxw) - 2 * var(--gut));margin-inline:auto;--fade:22%}
+.marquee{overflow:hidden;contain:paint;isolation:isolate;padding:1.6rem 0;position:relative;width:calc(100% - 2 * var(--gut));max-width:calc(var(--maxw) - 2 * var(--gut));margin-inline:auto;--fade:22%}
 .marquee::before,.marquee::after{content:"";position:absolute;top:0;bottom:0;width:var(--fade);z-index:1;pointer-events:none}
 .marquee::before{left:0;background:linear-gradient(90deg,rgba(11,16,32,1.000) 0%,rgba(11,16,32,0.976) 10%,rgba(11,16,32,0.905) 20%,rgba(11,16,32,0.794) 30%,rgba(11,16,32,0.655) 40%,rgba(11,16,32,0.500) 50%,rgba(11,16,32,0.345) 60%,rgba(11,16,32,0.206) 70%,rgba(11,16,32,0.095) 80%,rgba(11,16,32,0.024) 90%,rgba(11,16,32,0.000) 100%)}
 .marquee::after{right:0;background:linear-gradient(270deg,rgba(11,16,32,1.000) 0%,rgba(11,16,32,0.976) 10%,rgba(11,16,32,0.905) 20%,rgba(11,16,32,0.794) 30%,rgba(11,16,32,0.655) 40%,rgba(11,16,32,0.500) 50%,rgba(11,16,32,0.345) 60%,rgba(11,16,32,0.206) 70%,rgba(11,16,32,0.095) 80%,rgba(11,16,32,0.024) 90%,rgba(11,16,32,0.000) 100%)}
@@ -457,6 +457,7 @@ section{position:relative}
 .proj-img{position:relative;margin:10px 10px 0;border-radius:18px;overflow:hidden;background:var(--ink);aspect-ratio:16/10}
 .proj-img .shot{object-position:50% 0;transform-origin:50% 0;transition:transform 1.4s var(--ease)}
 .proj:hover .proj-img .shot{transform:scale(1.05)}
+.proj-tag{display:inline-block;margin-left:.6rem;padding:.12rem .5rem;border-radius:999px;border:1px solid var(--line);color:var(--text-3);font-size:.62rem;letter-spacing:.1em;vertical-align:1px}
 .proj-img::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);pointer-events:none}
 .proj-info{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.15rem 1.3rem 1.3rem 1.4rem}
 .proj-txt{display:flex;flex-direction:column;min-width:0}
@@ -993,7 +994,7 @@ section{position:relative}
   <div class="wrap stage-wrap" aria-hidden="true">
     <div class="stage" id="stage">
       <div class="stage-glow"></div>
-      <div class="frame side l"><div class="frame-bar"><i></i><i></i><i></i></div><div class="frame-screen"><img class="shot" src="images/soliyana.webp" alt="" width="1000" height="688" decoding="async" /></div></div>
+      <div class="frame side l"><div class="frame-bar"><i></i><i></i><i></i></div><div class="frame-screen"><img class="shot" src="images/martha.webp" alt="" width="1000" height="688" decoding="async" /></div></div>
       <div class="frame side r"><div class="frame-bar"><i></i><i></i><i></i></div><div class="frame-screen"><img class="shot" src="images/adey.webp" alt="" width="1000" height="687" decoding="async" /></div></div>
       <div class="frame main">
         <div class="frame-bar"><i></i><i></i><i></i><span class="frame-url" id="stageUrl">girumhomemodel.com</span></div>
@@ -1001,7 +1002,7 @@ section{position:relative}
           <img class="shot on" src="images/girum.webp" alt="" width="1000" height="688" decoding="async" fetchpriority="high" data-url="girumhomemodel.com" />
           <img class="shot" src="images/biruk.webp" alt="" width="1100" height="774" decoding="async" data-url="birukaregu.com" />
           <img class="shot" src="images/adey.webp" alt="" width="1000" height="687" decoding="async" data-url="techpro369.github.io/AdeyCafe" />
-          <img class="shot" src="images/soliyana.webp" alt="" width="1000" height="688" decoding="async" data-url="soliyanagura.com" />
+          <img class="shot" src="images/martha.webp" alt="" width="1000" height="688" decoding="async" data-url="techpro369.github.io/Martha-Catering" />
         </div>
       </div>
     </div>
@@ -1122,7 +1123,7 @@ section{position:relative}
         <span class="eyebrow">Selected work</span>
         <h2 class="h2">A few recent <span class="serif">builds.</span></h2>
       </div>
-      <p class="lede rv" style="--d:.1s">Portfolios, landing pages and a restaurant site, each designed and custom-built from scratch. Tap any project to open the live site.</p>
+      <p class="lede rv" style="--d:.1s">A portfolio, a landing page, a restaurant site and a catering demo, each designed and custom-built from scratch. Tap any project to open the live site.</p>
     </div>
     <div class="work-grid">
       <a class="proj rv" href="https://www.birukaregu.com/" target="_blank" rel="noopener noreferrer" aria-label="Biruk Aregu portfolio — opens in a new tab">
@@ -1146,10 +1147,10 @@ section{position:relative}
           <span class="proj-go" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span>
         </div>
       </a>
-      <a class="proj rv" style="--d:.08s" href="https://soliyanagura.com/" target="_blank" rel="noopener noreferrer" aria-label="Soliyana Gurara portfolio — opens in a new tab">
-        <div class="proj-img"><img class="shot" src="images/soliyana.webp" alt="Screenshot of soliyanagura.com homepage" width="1000" height="688" loading="lazy" decoding="async" /></div>
+      <a class="proj rv" style="--d:.08s" href="https://techpro369.github.io/Martha-Catering/" target="_blank" rel="noopener noreferrer" aria-label="Martha Catering demo site, Ethiopian catering for weddings and offices — opens in a new tab">
+        <div class="proj-img"><img class="shot" src="images/martha.webp" alt="Screenshot of the Martha Catering homepage" width="1000" height="688" loading="lazy" decoding="async" /></div>
         <div class="proj-info">
-          <div class="proj-txt"><span class="proj-cat">Portfolio</span><span class="proj-title">Soliyana Gurara</span><span class="proj-dom">soliyanagura.com</span></div>
+          <div class="proj-txt"><span class="proj-cat">Catering<span class="proj-tag">Demo build</span></span><span class="proj-title">Martha Catering</span><span class="proj-dom">Weddings, offices &amp; quote requests</span></div>
           <span class="proj-go" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span>
         </div>
       </a>
@@ -1975,7 +1976,7 @@ section{position:relative}
       { k:['start','begin','get started','need from me','kickoff','next step','hire'], a:'Just the essentials: your goals, any branding you have (logo, colors, copy) and a few sites you like. A short kickoff call covers the rest.' + CTA },
       { k:['host','hosting','domain','ssl','netlify','vercel','github pages','email forwarding'], a:'Yes. Geez Labs can register or connect your domain, deploy to fast hosting like Netlify, Vercel or GitHub Pages, and set up SSL and email forwarding. Or you can get clean files to host yourself.' },
       { k:['change','revision','after launch','edit','tweak'], a:'Every project includes a round of post-launch tweaks. After that, small edits are quick and affordable, and ongoing updates are covered by an optional care plan.' },
-      { k:['work','example','sample','project','previous','clients','showcase'], a:'Recent builds include portfolios for Biruk Aregu and Soliyana Gurara, a landing page for Girum Home Modeling, and the Adey Cafe restaurant site.<br><button class="act" type="button" data-go="#work">See the work</button>' },
+      { k:['work','example','sample','project','previous','clients','showcase'], a:'Recent builds include the portfolio for Biruk Aregu, a landing page for Girum Home Modeling, the Adey Cafe restaurant site, and a Martha Catering demo site for weddings, offices and quote requests.<br><button class="act" type="button" data-go="#work">See the work</button>' },
       { k:['process','step','how does it work','how it works'], a:'A typical landing page runs: <b>Day 1</b> brief received, <b>Day 3</b> design approved, <b>Day 9</b> built and tested, <b>Day 12</b> launched. You share the brief and approve the design; Geez Labs handles design, build and launch.' },
       { k:['who','founder','biruk','about','team','agency'], a:'Geez Labs is a small, independent studio founded by Biruk Aregu. You work directly with the person designing and building your site, with no account managers or hand-offs.' },
       { k:['contact','email','talk','human','person','reach','message'], a:'You can email <a href="mailto:aregubq@gmail.com">aregubq@gmail.com</a> or send a message through the contact form.' + CTA },
