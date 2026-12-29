@@ -411,12 +411,6 @@ section{position:relative}
 .svc-row p{margin-top:.8rem;color:var(--text-2);max-width:31rem}
 .tags{margin-top:1.2rem;display:flex;flex-wrap:wrap;gap:.45rem}
 .tags span{font-size:.8rem;font-weight:500;padding:.32rem .75rem;border-radius:999px;background:var(--white);border:1px solid var(--line);color:var(--text-2)}
-.tags .soon{display:inline-flex;align-items:center;gap:.35rem;background:transparent;border-style:dashed;color:var(--text-3)}
-.tags .soon svg{width:12px;height:12px}
-.soon em{font-style:normal;font-size:.62rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:.1rem .4rem;border-radius:999px;background:var(--blue-wash);color:var(--blue-deep)}
-.pa-feats li.soon{color:var(--on-ink-3)}
-.pa-feats li.soon svg{width:15px;height:15px;opacity:.7}
-.pa-feats li.soon em{background:rgba(31,142,252,.16);color:var(--blue-soft)}
 .svc-ic{width:58px;height:58px;border-radius:16px;display:grid;place-items:center;background:var(--ink);color:var(--blue-soft)}
 .svc-ic svg{width:26px;height:26px}
 
@@ -888,10 +882,10 @@ section{position:relative}
         <div class="nav-item" data-dd>
           <button class="link dd-btn" type="button" aria-expanded="false" aria-controls="dd-services" aria-haspopup="true">Services<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
           <div class="dd" id="dd-services" role="menu" aria-label="Services">
+            <a class="dd-item" href="#svc-agents" role="menuitem"><span class="dd-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg></span><span class="dd-txt"><span class="dd-t">AI Agents <em class="dd-pop">New</em></span></span></a>
             <a class="dd-item" href="#svc-portfolio" role="menuitem"><span class="dd-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 21h8M12 18v3"/></svg></span><span class="dd-txt"><span class="dd-t">Portfolio Websites</span></span></a>
             <a class="dd-item" href="#svc-landing" role="menuitem"><span class="dd-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4.5 12.5h6L11 22l8.5-10.5h-6L13 2z"/></svg></span><span class="dd-txt"><span class="dd-t">Landing Page Apps</span></span></a>
             <a class="dd-item" href="#svc-custom" role="menuitem"><span class="dd-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M14 5l-4 14"/></svg></span><span class="dd-txt"><span class="dd-t">Custom Websites</span></span></a>
-            <a class="dd-item" href="#svc-agents" role="menuitem"><span class="dd-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg></span><span class="dd-txt"><span class="dd-t">AI Agents <em class="dd-pop">New</em></span></span></a>
             <a class="dd-foot" href="#services" role="menuitem">All services <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
           </div>
         </div>
@@ -930,10 +924,10 @@ section{position:relative}
       <div class="mm-group">
         <button class="mm-item mm-exp" type="button" aria-expanded="false" aria-controls="mm-svc"><span>Services</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
         <div class="mm-sub" id="mm-svc"><div>
+          <a href="#svc-agents">AI Agents <em>New</em></a>
           <a href="#svc-portfolio">Portfolio Websites</a>
           <a href="#svc-landing">Landing Page Apps</a>
           <a href="#svc-custom">Custom Websites</a>
-          <a href="#svc-agents">AI Agents <em>New</em></a>
           <a href="#services" class="mm-all">All services <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
         </div></div>
       </div>
@@ -1041,8 +1035,17 @@ section{position:relative}
       <a href="#contact" class="btn btn-primary">Start a project <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
     </div>
     <div class="svc-list">
-      <article class="svc-row rv" id="svc-portfolio">
+      <article class="svc-row rv" id="svc-agents">
         <div class="svc-num">01</div>
+        <div>
+          <h3>AI Agents <span class="new-badge">New</span></h3>
+          <p>An AI front desk for your website. It answers visitor questions, shares your hours and prices, books appointments and hands off to you when a person is needed.</p>
+          <div class="tags"><span>Website chat</span><span>Bookings</span><span>Owner hand-off</span><span>Phone answering</span></div>
+        </div>
+        <div class="svc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg></div>
+      </article>
+      <article class="svc-row rv" id="svc-portfolio">
+        <div class="svc-num">02</div>
         <div>
           <h3>Portfolio Websites</h3>
           <p>Editorial, polished sites that let your work speak — fast, responsive, and unmistakably yours.</p>
@@ -1051,7 +1054,7 @@ section{position:relative}
         <div class="svc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 21h8M12 18v3"/></svg></div>
       </article>
       <article class="svc-row rv" id="svc-landing">
-        <div class="svc-num">02</div>
+        <div class="svc-num">03</div>
         <div>
           <h3>Landing Page Apps</h3>
           <p>Conversion-first pages for small businesses — crisp copy, sharp visuals, and the polish that turns clicks into customers.</p>
@@ -1060,22 +1063,13 @@ section{position:relative}
         <div class="svc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4.5 12.5h6L11 22l8.5-10.5h-6L13 2z"/></svg></div>
       </article>
       <article class="svc-row rv" id="svc-custom">
-        <div class="svc-num">03</div>
+        <div class="svc-num">04</div>
         <div>
           <h3>Custom Websites</h3>
           <p>Bespoke builds for growing businesses — interactions, integrations, and architecture made to measure.</p>
           <div class="tags"><span>Bespoke UX</span><span>Integrations</span><span>Performance</span></div>
         </div>
         <div class="svc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M14 5l-4 14"/></svg></div>
-      </article>
-      <article class="svc-row rv" id="svc-agents">
-        <div class="svc-num">04</div>
-        <div>
-          <h3>AI Agents <span class="new-badge">New</span></h3>
-          <p>An AI front desk for your website. It answers visitor questions, shares your hours and prices, books appointments and hands off to you when a person is needed.</p>
-          <div class="tags"><span>Website chat</span><span>Bookings</span><span>Owner hand-off</span><span class="soon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Phone answering <em>Coming soon</em></span></div>
-        </div>
-        <div class="svc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg></div>
       </article>
     </div>
   </div>
@@ -1220,7 +1214,7 @@ section{position:relative}
         <li><svg aria-hidden="true"><use href="#i-check"/></svg>Set up with your hours, prices &amp; FAQs</li>
         <li><svg aria-hidden="true"><use href="#i-check"/></svg>Appointment booking</li>
         <li><svg aria-hidden="true"><use href="#i-check"/></svg>Hands off to you by email</li>
-        <li class="soon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Phone answering <em>Coming soon</em></li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Phone answering</li>
       </ul>
       <div class="pa-price">
         <div class="price"><span class="from">from</span><span class="amt">$49</span><span class="per">/month</span></div>
@@ -1287,7 +1281,8 @@ section{position:relative}
         </div>
       </figure>
       <div class="about-body rv" style="--d:.1s">
-        <p class="lead">Building portfolio websites, landing page apps, and custom digital experiences. Good design gets out of the way and lets the work do the talking.</p>
+        <p class="lead">Building AI agents for small businesses, along with portfolio websites, landing page apps, and custom digital experiences. Good design gets out of the way and lets the work do the talking.</p>
+        <p>Geez Labs builds AI front desk agents for small businesses. The agent chats with your website visitors, answers their questions, shares your hours and prices, books appointments and hands off to you when a person is needed. It answers your phone calls too.</p>
         <p>Geez Labs began with a simple frustration: too much of the web looks the same, loads slowly, and forgets the person on the other side of the screen. So I started building the opposite — small, custom-built sites. Every pixel earns its place.</p>
         <p>Today Geez Labs stays deliberately small — because your project deserves full attention. That means you work directly with the person designing and building your site. No account managers. No hand-offs. No diluted vision.</p>
         <p>Just considered, conversion-focused work that actually performs. Faster load times. Clearer messaging. More inquiries.</p>
@@ -1952,7 +1947,7 @@ section{position:relative}
     var started = false, isOpen = false;
     var CTA = '<br><button class="act" type="button" data-go="#contact">Start a project</button>';
     var KB = [
-      { k:['ai','agent','agents','chatbot','bot','front desk','automation','automate','assistant for my','24/7'], a:'The <b>AI Front Desk Agent</b> is a chat agent for your business website. It answers visitor questions, shares your hours and prices, books appointments and hands off to you by email when a person is needed. It starts <b>from $49/month</b> for up to 300 chats a month, plus a <b>$199</b> one-time setup. Busier shops can move to a bigger plan, and you can add it to any website plan. Phone answering is coming soon.' + CTA },
+      { k:['ai','agent','agents','chatbot','bot','front desk','automation','automate','assistant for my','24/7'], a:'The <b>AI Front Desk Agent</b> is a chat agent for your business website. It answers visitor questions, shares your hours and prices, books appointments and hands off to you by email when a person is needed. It starts <b>from $49/month</b> for up to 300 chats a month, plus a <b>$199</b> one-time setup. Busier shops can move to a bigger plan, and you can add it to any website plan. It answers phone calls too.' + CTA },
       { k:['book','call','meeting','schedule','consultation','zoom','phone call'], a:'You can book a 30-minute call: pick a time that suits you, and you\'ll get an email to confirm it.<br><button class="act" type="button" data-book>Book a call</button>' },
       { k:['price','pricing','cost','how much','budget','quote','cheap','expensive','$','fee','rate'], a:'Packages start at <b>$300</b> for a landing page, <b>$400</b> for a portfolio site (most popular) and <b>$600</b> for a custom build. The <b>AI Front Desk Agent</b> starts from <b>$49/month</b> for up to 300 chats, plus a $199 setup. Most projects land between $300 and $5,000, and you get a fixed, transparent quote up front.' + CTA },
       { k:['how long','timeline','time','weeks','fast','quick','deadline','turnaround','when'], a:'Most landing pages take 1–2 weeks, and a full portfolio or multi-page site usually takes 3–5 weeks. You get a clear schedule before work begins.' },
