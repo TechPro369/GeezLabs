@@ -689,6 +689,8 @@ section{position:relative}
 .btn .ic-l{width:17px;height:17px;transform:none!important}
 .plan-agent{margin-top:1.25rem;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) auto;gap:2rem 2.5rem;align-items:center;padding:2rem 2.1rem;border-radius:26px;
   border:1px solid rgba(31,142,252,.35);background:radial-gradient(90% 140% at 0% 0%,rgba(31,142,252,.2),transparent 60%),var(--ink-3)}
+.plan-agent.pa-feat{position:relative;overflow:hidden}
+.plan-agent.pa-feat::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,var(--blue),var(--blue-soft))}
 .plan-agent h3{margin-top:1rem;font-size:1.6rem;font-weight:600;letter-spacing:-.03em}
 .plan-agent .plan-blurb{min-height:0}
 .plan-agent .plan-top{justify-content:flex-start}
@@ -1205,7 +1207,7 @@ section{position:relative}
     <article class="plan-agent rv" id="plan-agent">
       <div class="pa-main">
         <div class="plan-top"><span class="plan-step">04</span><span class="badge">New</span></div>
-        <h3>AI Front Desk Agent</h3>
+        <h3>Website Chat Agent</h3>
         <p class="plan-blurb">A chat agent for your website that answers questions, shares your hours and prices, books appointments and hands off to you.</p>
       </div>
       <ul class="feats pa-feats">
@@ -1214,10 +1216,28 @@ section{position:relative}
         <li><svg aria-hidden="true"><use href="#i-check"/></svg>Set up with your hours, prices &amp; FAQs</li>
         <li><svg aria-hidden="true"><use href="#i-check"/></svg>Appointment booking</li>
         <li><svg aria-hidden="true"><use href="#i-check"/></svg>Hands off to you by email</li>
-        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Phone answering</li>
       </ul>
       <div class="pa-price">
-        <div class="price"><span class="from">from</span><span class="amt">$49</span><span class="per">/month</span></div>
+        <div class="price"><span class="amt">$49</span><span class="per">/month</span></div>
+        <p class="plan-note">+ $199 one-time setup</p>
+        <p class="pa-bundle"><svg aria-hidden="true"><use href="#i-check"/></svg>Add it to any website plan</p>
+        <a href="#contact" class="btn btn-light" data-type="AI agent">Start here <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+    </article>
+    <article class="plan-agent pa-feat rv" id="plan-agent-calls">
+      <div class="pa-main">
+        <div class="plan-top"><span class="plan-step">05</span><span class="badge">Recommended</span></div>
+        <h3>Chat + Call Agent</h3>
+        <p class="plan-blurb">Everything in Website Chat, plus an agent that answers your business phone, day and night.</p>
+      </div>
+      <ul class="feats pa-feats">
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Everything in Website Chat</li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Phone answering, day and night</li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>300 call minutes a month included</li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>$0.25 per extra minute</li>
+      </ul>
+      <div class="pa-price">
+        <div class="price"><span class="amt">$139</span><span class="per">/month</span></div>
         <p class="plan-note">+ $199 one-time setup</p>
         <p class="pa-bundle"><svg aria-hidden="true"><use href="#i-check"/></svg>Add it to any website plan</p>
         <p class="pa-more">Bigger plans for busy shops</p>
@@ -1947,9 +1967,9 @@ section{position:relative}
     var started = false, isOpen = false;
     var CTA = '<br><button class="act" type="button" data-go="#contact">Start a project</button>';
     var KB = [
-      { k:['ai','agent','agents','chatbot','bot','front desk','automation','automate','assistant for my','24/7'], a:'The <b>AI Front Desk Agent</b> is a chat agent for your business website. It answers visitor questions, shares your hours and prices, books appointments and hands off to you by email when a person is needed. It starts <b>from $49/month</b> for up to 300 chats a month, plus a <b>$199</b> one-time setup. Busier shops can move to a bigger plan, and you can add it to any website plan. It answers phone calls too.' + CTA },
+      { k:['ai','agent','agents','chatbot','bot','front desk','automation','automate','assistant for my','24/7'], a:'The <b>AI Front Desk Agent</b> is a chat agent for your business website. It answers visitor questions, shares your hours and prices, books appointments and hands off to you by email when a person is needed. It answers phone calls too. There are two plans: <b>Website Chat</b> at <b>$49/month</b> for up to 300 chats a month, and <b>Chat + Call</b> at <b>$139/month</b>, which adds phone answering with 300 call minutes a month included and $0.25 per extra minute. Both have a <b>$199</b> one-time setup, and you can add either to any website plan. Busier shops can move to a bigger plan.' + CTA },
       { k:['book','call','meeting','schedule','consultation','zoom','phone call'], a:'You can book a 30-minute call: pick a time that suits you, and you\'ll get an email to confirm it.<br><button class="act" type="button" data-book>Book a call</button>' },
-      { k:['price','pricing','cost','how much','budget','quote','cheap','expensive','$','fee','rate'], a:'Packages start at <b>$300</b> for a landing page, <b>$400</b> for a portfolio site (most popular) and <b>$600</b> for a custom build. The <b>AI Front Desk Agent</b> starts from <b>$49/month</b> for up to 300 chats, plus a $199 setup. Most projects land between $300 and $5,000, and you get a fixed, transparent quote up front.' + CTA },
+      { k:['price','pricing','cost','how much','budget','quote','cheap','expensive','$','fee','rate'], a:'Packages start at <b>$300</b> for a landing page, <b>$400</b> for a portfolio site (most popular) and <b>$600</b> for a custom build. The <b>AI Front Desk Agent</b> is <b>$49/month</b> for website chat, or <b>$139/month</b> with phone answering (300 call minutes included, $0.25 per extra minute), plus a $199 setup. Most projects land between $300 and $5,000, and you get a fixed, transparent quote up front.' + CTA },
       { k:['how long','timeline','time','weeks','fast','quick','deadline','turnaround','when'], a:'Most landing pages take 1–2 weeks, and a full portfolio or multi-page site usually takes 3–5 weeks. You get a clear schedule before work begins.' },
       { k:['service','offer','what do you do','build','make','help with'], a:'Geez Labs does four things:<ul><li>Portfolio websites</li><li>Landing page apps for small businesses</li><li>Custom websites with integrations</li><li>AI front desk agents for business websites</li></ul>Each is handled end to end, from strategy to clean, accessible code.' },
       { k:['portfolio'], a:'A <b>Portfolio Site starts at $400</b>: multi-section layout, custom design and animations, a project showcase, and SEO and performance tuning.' + CTA },
