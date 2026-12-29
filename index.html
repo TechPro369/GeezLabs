@@ -468,7 +468,7 @@ section{position:relative}
 .plan+.plan{border-left:1px solid var(--ink-line)}
 .plan.feat{background:radial-gradient(120% 80% at 50% 0%,rgba(31,142,252,.22),transparent 60%),var(--ink-3)}
 .plan.feat::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,var(--blue),var(--blue-soft))}
-.plan-top{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.plan-top{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:1.85rem}
 .plan-step{font-size:.85rem;font-weight:600;color:var(--on-ink-3);display:flex;align-items:center;gap:.5rem}
 .plan-step b{font-family:var(--geez);color:var(--blue-soft);font-size:1.05rem}
 .badge{font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:.35rem .7rem;border-radius:999px;background:var(--blue);color:#fff}
@@ -687,22 +687,16 @@ section{position:relative}
 ============================================================ */
 .new-badge{display:inline-block;vertical-align:middle;margin-left:.5rem;font-size:.68rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:.25rem .55rem;border-radius:999px;background:var(--blue);color:#fff;transform:translateY(-3px)}
 .btn .ic-l{width:17px;height:17px;transform:none!important}
-.plan-agent{margin-top:1.25rem;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) auto;gap:2rem 2.5rem;align-items:center;padding:2rem 2.1rem;border-radius:26px;
-  border:1px solid rgba(31,142,252,.35);background:radial-gradient(90% 140% at 0% 0%,rgba(31,142,252,.2),transparent 60%),var(--ink-3)}
-.plan-agent.pa-feat{position:relative;overflow:hidden}
-.plan-agent.pa-feat::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,var(--blue),var(--blue-soft))}
-.plan-agent h3{margin-top:1rem;font-size:1.6rem;font-weight:600;letter-spacing:-.03em}
-.plan-agent .plan-blurb{min-height:0}
-.plan-agent .plan-top{justify-content:flex-start}
-.pa-feats{margin:0;padding:0;border:0;grid-template-columns:1fr}
-.pa-price{display:flex;flex-direction:column;align-items:flex-start;min-width:200px}
-.pa-price .price{margin-top:0}
+.plans-agent{margin-top:1.25rem;grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(6,auto)}
+.plans-agent .plan{display:grid;grid-row:span 6;grid-template-rows:subgrid;row-gap:0;align-content:start}
+.plans-agent .feats{align-content:start}
+.plans-agent .plan-top{justify-content:flex-start;gap:.75rem}
+.pa-price .price{margin-top:1.8rem}
 .pa-price .plan-note b{color:var(--on-ink);font-weight:600}
 .price .per{font-size:1.05rem;font-weight:500;color:var(--on-ink-2);letter-spacing:-.01em}
 .pa-bundle{margin-top:.9rem;display:flex;align-items:center;gap:.45rem;font-size:.86rem;font-weight:500;color:var(--blue-soft)}
 .pa-more{margin-top:.35rem;font-size:.8rem;color:var(--on-ink-2)}
 .pa-bundle svg{width:15px;height:15px;flex:none}
-.pa-price .btn{margin-top:1.2rem;justify-content:center;width:100%}
 .book-card{margin-top:2rem;display:flex;align-items:center;gap:1rem;padding:1rem 1rem 1rem 1.1rem;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid var(--ink-line);max-width:30rem}
 .book-ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;flex:none;background:rgba(31,142,252,.16);color:var(--blue-soft)}
 .book-ic svg{width:20px;height:20px}
@@ -711,8 +705,6 @@ section{position:relative}
 .book-btn{margin-left:auto;height:44px;padding:0 1.1rem;font-size:.9rem;flex:none}
 
 @media (max-width:960px){
-  .plan-agent{grid-template-columns:1fr;gap:1.4rem;padding:1.8rem 1.6rem}
-  .pa-price{min-width:0;width:100%}
 }
 @media (max-width:560px){
   .book-card{flex-wrap:wrap}
@@ -1204,46 +1196,44 @@ section{position:relative}
         <a href="#contact" class="btn btn-ghost" data-type="Custom website">Start here</a>
       </article>
     </div>
-    <article class="plan-agent rv" id="plan-agent">
-      <div class="pa-main">
+    <div class="plans plans-agent rv">
+      <article class="plan" id="plan-agent">
         <div class="plan-top"><span class="plan-step">04</span><span class="badge">New</span></div>
         <h3>Website Chat Agent</h3>
         <p class="plan-blurb">A chat agent for your website that answers questions, shares your hours and prices, books appointments and hands off to you.</p>
-      </div>
-      <ul class="feats pa-feats">
-        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Website chat, day and night</li>
-        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Up to 300 chats a month</li>
-        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Set up with your hours, prices &amp; FAQs</li>
-        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Appointment booking</li>
-        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Hands off to you by email</li>
-      </ul>
-      <div class="pa-price">
-        <div class="price"><span class="amt">$49</span><span class="per">/month</span></div>
-        <p class="plan-note">+ $199 one-time setup</p>
-        <p class="pa-bundle"><svg aria-hidden="true"><use href="#i-check"/></svg>Add it to any website plan</p>
-        <a href="#contact" class="btn btn-light" data-type="AI agent">Start here <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-      </div>
-    </article>
-    <article class="plan-agent pa-feat rv" id="plan-agent-calls">
-      <div class="pa-main">
+        <div class="pa-price">
+          <div class="price"><span class="amt">$49</span><span class="per">/month</span></div>
+          <p class="plan-note">+ $199 one-time setup</p>
+          <p class="pa-bundle"><svg aria-hidden="true"><use href="#i-check"/></svg>Add it to any website plan</p>
+        </div>
+        <ul class="feats">
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Website chat, day and night</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Up to 300 chats a month</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Set up with your hours, prices &amp; FAQs</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Appointment booking</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Hands off to you by email</li>
+        </ul>
+        <a href="#contact" class="btn btn-ghost" data-type="AI agent">Start here</a>
+      </article>
+      <article class="plan feat" id="plan-agent-calls">
         <div class="plan-top"><span class="plan-step">05</span><span class="badge">Recommended</span></div>
         <h3>Chat + Call Agent</h3>
         <p class="plan-blurb">Everything in Website Chat, plus an agent that answers your business phone, day and night.</p>
-      </div>
-      <ul class="feats pa-feats">
-        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Everything in Website Chat</li>
-        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Phone answering, day and night</li>
-        <li><svg aria-hidden="true"><use href="#i-check"/></svg>300 call minutes a month included</li>
-        <li><svg aria-hidden="true"><use href="#i-check"/></svg>$0.25 per extra minute</li>
-      </ul>
-      <div class="pa-price">
-        <div class="price"><span class="amt">$139</span><span class="per">/month</span></div>
-        <p class="plan-note">+ $199 one-time setup</p>
-        <p class="pa-bundle"><svg aria-hidden="true"><use href="#i-check"/></svg>Add it to any website plan</p>
-        <p class="pa-more">Bigger plans for busy shops</p>
+        <div class="pa-price">
+          <div class="price"><span class="amt">$139</span><span class="per">/month</span></div>
+          <p class="plan-note">+ $199 one-time setup</p>
+          <p class="pa-bundle"><svg aria-hidden="true"><use href="#i-check"/></svg>Add it to any website plan</p>
+          <p class="pa-more">Bigger plans for busy shops</p>
+        </div>
+        <ul class="feats">
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Everything in Website Chat</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Phone answering, day and night</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>300 call minutes a month included</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>$0.25 per extra minute</li>
+        </ul>
         <a href="#contact" class="btn btn-light" data-type="AI agent">Start here <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-      </div>
-    </article>
+      </article>
+    </div>
     <p class="plans-foot rv">Not sure which fits? <a href="#contact">Tell me about your project</a> and I'll recommend the right path.</p>
   </div>
 </section>
