@@ -186,11 +186,8 @@ section{position:relative}
 .btn-light:hover{background:var(--blue-wash);transform:translateY(-2px)}
 
 /* ============================================================
-   SCROLL PROGRESS + NAV
+   NAV
 ============================================================ */
-.progress{position:fixed;inset:0 0 auto 0;height:2px;z-index:120;transform-origin:0 50%;transform:scaleX(0);
-  background:linear-gradient(90deg,var(--blue),var(--blue-soft))}
-
 .nav{position:fixed;top:14px;left:0;right:0;z-index:100;pointer-events:none;transition:transform .6s var(--ease)}
 .nav.hide{transform:translateY(-120%)}
 .nav-pill{
@@ -881,7 +878,6 @@ section{position:relative}
   </defs>
 </svg>
 
-<div class="progress" id="progress" aria-hidden="true"></div>
 
 <!-- ===================== NAV ===================== -->
 <header class="nav" id="nav">
@@ -1797,7 +1793,6 @@ section{position:relative}
 
   /* ---------- Scroll-linked effects (transform-only, one rAF) ---------- */
   var stage = document.getElementById('stage');
-  var bar = document.getElementById('progress');
   var nav = document.getElementById('nav');
   var steps = document.getElementById('steps');
   var fill = document.getElementById('trackFill');
@@ -1811,8 +1806,6 @@ section{position:relative}
   function frame(){
     ticking = false;
     var y = window.scrollY || window.pageYOffset;
-    var max = document.documentElement.scrollHeight - vh;
-    bar.style.transform = 'scaleX(' + (max > 0 ? y / max : 0).toFixed(4) + ')';
 
     // Nav: hide on scroll down, show on scroll up
     if (!menuOpen) {
