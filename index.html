@@ -1947,7 +1947,12 @@ section{position:relative}
       .then(function(){ submitBtn.disabled = false; submitBtn.style.opacity = ''; submitBtn.innerHTML = submitLabel; });
   });
 
-  /* ---------- Assistant (answers from this site's own content) ---------- */
+  /* ---------- Assistant (answers from this site's own content) ----------
+     Live AI agent: paste your front desk server's address, ending in /chat, between the quotes
+     below to have Claude answer. Left empty, the assistant uses the scripted answers further down.
+     If the server can't be reached or has hit a limit, the scripted answers take over by themselves. */
+  var AGENT_URL = '';
+  var AGENT_ID = 'geezlabs';
   (function(){
     var root = document.getElementById('assist');
     if (!root) return;
@@ -1955,6 +1960,7 @@ section{position:relative}
     var log = document.getElementById('assistLog'), quick = document.getElementById('assistQuick');
     var form = document.getElementById('assistForm'), input = document.getElementById('assistInput');
     var started = false, isOpen = false;
+    var history = [];
     var CTA = '<br><button class="act" type="button" data-go="#contact">Start a project</button>';
     var KB = [
       { k:['ai','agent','agents','chatbot','bot','front desk','automation','automate','assistant for my','24/7'], a:'The <b>AI Front Desk Agent</b> is a chat agent for your business website. It answers visitor questions, shares your hours and prices, books appointments and hands off to you by email when a person is needed. It answers phone calls too. There are two plans: <b>Website Chat</b> at <b>$49/month</b> for up to 300 chats a month, and <b>Chat + Call</b> at <b>$139/month</b>, which adds phone answering with 300 call minutes a month included and $0.25 per extra minute. Both have a <b>$199</b> one-time setup, and you can add either to any website plan. Busier shops can move to a bigger plan.' + CTA },
@@ -2005,17 +2011,44 @@ section{position:relative}
       log.scrollTop = log.scrollHeight;
       return m;
     }
+    function scripted(q){
+      return q === 'Start a project' ? 'Great! Tell Biruk a little about it in the contact form and you\'ll hear back soon.' + CTA : answer(q);
+    }
+    function plain(html){ var d = document.createElement('div'); d.innerHTML = html; d.querySelectorAll('button').forEach(function(b){ b.remove(); }); return (d.textContent || '').trim(); }
+    function esc(t){ return t.replace(/[&<>"']/g, function(c){ return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]; }); }
+    // The agent answers in plain text: make its emails and web addresses tappable, keep its line breaks.
+    function linkify(t){
+      return esc(t).replace(/\b(https?:\/\/[^\s<]+[^\s<.,;:!?)])|\b([A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,})\b|\b((?:calendly\.com|geez-labs\.com)(?:\/[^\s<]*[^\s<.,;:!?)])?)/gi, function(m, url, mail, bare){
+        if (mail) return '<a href="mailto:' + mail + '">' + mail + '</a>';
+        var href = url || ('https://' + bare);
+        return '<a href="' + href + '" target="_blank" rel="noopener">' + (url || bare).replace(/^https?:\/\//, '') + '</a>';
+      }).replace(/\n/g, '<br>');
+    }
     function reply(q){
       var typing = add('<span class="typing"><i></i><i></i><i></i></span>', 'bot');
       typing.style.padding = '0';
-      setTimeout(function(){
+      function done(html, text){
         typing.remove();
-        add(q === 'Start a project' ? 'Great! Tell Biruk a little about it in the contact form and you\'ll hear back soon.' + CTA : answer(q), 'bot');
-      }, reduced ? 0 : 650);
+        add(html, 'bot');
+        history.push({ role: 'assistant', content: text });
+      }
+      function fallback(){ var h = scripted(q); done(h, plain(h)); }
+      if (!AGENT_URL || q === 'Start a project') { setTimeout(fallback, reduced ? 0 : 650); return; }
+      var ctl = window.AbortController ? new AbortController() : null;
+      var timer = setTimeout(function(){ if (ctl) ctl.abort(); }, 20000);
+      fetch(AGENT_URL, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ businessId: AGENT_ID, messages: history.slice(-20) }), signal: ctl ? ctl.signal : undefined })
+        .then(function(r){ return r.json(); })
+        .then(function(d){
+          clearTimeout(timer);
+          if (!d || typeof d.reply !== 'string' || !d.reply || d.degraded) { fallback(); return; }
+          done(linkify(d.reply), d.reply);
+        })
+        .catch(function(){ clearTimeout(timer); fallback(); });
     }
     function ask(q){
       q = q.trim(); if (!q) return;
       add(q, 'me', true);
+      history.push({ role: 'user', content: q });
       reply(q);
     }
     function setOpen(open){
@@ -2079,6 +2112,7 @@ section{position:relative}
           { id:'privacy-collect', h:'Information we collect', html:'<p>When you submit the contact form, we collect the name, email address, and message details you provide. Standard server logs (such as IP address and browser type) may also be recorded by our hosting provider for security.</p>' },
           { id:'privacy-use',     h:'How we use it',          html:'<p>We use your contact details solely to respond to your inquiry and discuss your project. We do not sell, rent, or share your information with third parties for marketing.</p>' },
           { id:'privacy-store',   h:'Where it&rsquo;s stored', html:'<p>Contact form submissions are processed by Formspree, our form-handling provider. Email correspondence is stored in our standard email inbox.</p>' },
+          { id:'privacy-ai',      h:'AI chat and phone calls', html:'<p>The chat assistant on this site and our phone line may be answered by an AI assistant. Chat messages are processed by Anthropic (Claude) through our server on Cloudflare, and phone calls by Retell, which records each call and keeps a transcript so we can follow up. Any name, email or phone number you share there is saved and sent to our inbox only so we can reply to you.</p>' },
           { id:'privacy-rights',  h:'Your rights',            html:'<p>You can request a copy or deletion of any data we hold about you at any time. Just email <a href="mailto:aregubq@gmail.com">aregubq@gmail.com</a> and we&rsquo;ll respond within 30 days.</p>' }
         ]
       },
